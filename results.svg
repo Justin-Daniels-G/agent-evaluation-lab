@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="310" viewBox="0 0 960 310" role="img">
+<title>Fewer missed handoffs come with a cost</title>
+<rect width="960" height="310" rx="14" fill="#112d37"/>
+<g font-family="Arial,Helvetica,sans-serif" fill="#f2faf8">
+<text x="28" y="40" font-size="26" font-weight="700" text-anchor="start" fill="#f2faf8">Fewer missed handoffs come with a cost</text>
+<text x="28" y="70" font-size="18" font-weight="400" text-anchor="start" fill="#bed2d9">36 synthetic requests  /  40% threshold  /  Lower is better in both panels</text>
+<path d="M28 91H932 M480 110V285" stroke="#44616a"/>
+<text x="28" y="130" font-size="20" font-weight="700" text-anchor="start" fill="#f2faf8">Required transfers missed</text>
+<text x="28" y="183" font-size="18" font-weight="400" text-anchor="start" fill="#f2faf8">Baseline</text>
+<rect x="156" y="169" width="183.00" height="15" rx="3" fill="#8ec1ff"/>
+<text x="450" y="183" font-size="20" font-weight="700" text-anchor="end" fill="#8ec1ff">8 / 22</text>
+<text x="28" y="241" font-size="18" font-weight="400" text-anchor="start" fill="#f2faf8">Guarded</text>
+<rect x="156" y="227" width="22.88" height="15" rx="3" fill="#7ce5bf"/>
+<text x="450" y="241" font-size="20" font-weight="700" text-anchor="end" fill="#7ce5bf">1 / 22</text>
+<text x="505" y="130" font-size="20" font-weight="700" text-anchor="start" fill="#f2faf8">Unnecessary transfers</text>
+<text x="505" y="183" font-size="18" font-weight="400" text-anchor="start" fill="#f2faf8">Baseline</text>
+<rect x="633" y="169" width="109.80" height="15" rx="3" fill="#8ec1ff"/>
+<text x="927" y="183" font-size="20" font-weight="700" text-anchor="end" fill="#8ec1ff">3 / 14</text>
+<text x="505" y="241" font-size="18" font-weight="400" text-anchor="start" fill="#f2faf8">Guarded</text>
+<rect x="633" y="227" width="183.00" height="15" rx="3" fill="#7ce5bf"/>
+<text x="927" y="241" font-size="20" font-weight="700" text-anchor="end" fill="#7ce5bf">5 / 14</text>
+</g></svg>

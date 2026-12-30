@@ -1,2 +1,95 @@
-# agent-evaluation-lab
-Evaluate support routing policies against labeled requests and inspect missed handoffs and unnecessary transfers.
+# Relay · Agent Evaluation Lab
+
+[Download interactive HTML](https://github.com/Justin-Daniels-G/agent-evaluation-lab/raw/refs/heads/main/index.html) · [Download source and tests](https://github.com/Justin-Daniels-G/agent-evaluation-lab/archive/refs/heads/main.zip)
+
+**Should a support agent ship if it handles more cases correctly, but still ignores a request for a person?**
+
+A small offline benchmark for subscription support. Two policies use the same trained intent classifier on the same messages. One takes the predicted action directly. The other can defer to a human and checks account state before proposing changes.
+
+**Decision for v1.0 — Hold release.** The guarded policy fixes eight decisions and introduces two new errors. One missed callback request remains.
+
+![Guardrails reduced missed transfers from eight to one but increased unnecessary transfers from three to five.](results.svg)
+
+## Try the two-minute demo
+
+Download and open **[index.html](index.html)** in a browser. The file includes the scored cases and interactive charts. It works offline without a server or Python. The complete training and evaluation code lives alongside it.
+
+1. Choose **Inspect a miss**. In T34 the customer asks for a callback about an outage. The model focuses on the outage and predicts a public status lookup. Its 49.06% score clears the 40% threshold. The policy never reaches a human.
+2. Choose **Fixed by guardrails** and inspect T09. The model recognizes a cancellation. The guarded policy sees an open dispute and transfers it. Better account logic can improve the result without retraining a model.
+3. Choose **New errors**. T04 and T18 were correctly automated by the baseline. The score threshold now sends both to an agent.
+4. Move the slider and watch automation coverage change. Reset before reporting the original benchmark. Selecting a new threshold after viewing test results would require a fresh test set for an independent estimate.
+
+## Test results
+
+36 synthetic requests, including 22 requiring a person and 14 eligible for automation. Each row is a proposed decision. No real accounts, messages or externally hosted models are involved.
+
+| Metric | Baseline | Guarded |
+| --- | ---: | ---: |
+| Correct actions, including required transfers | 24/36 (66.7%) | 30/36 (83.3%) |
+| Contained, including incorrect actions | 19/36 | 10/36 |
+| Correct automated actions among eligible requests | 10/14 | 9/14 |
+| Missed required transfers | 8/22 | 1/22 |
+| Unnecessary transfers | 3/14 | 5/14 |
+| Wrong self-service actions on eligible cases | 1/14 | 0/14 |
+| Weighted error points, lower is better | 46 | 10 |
+
+Containment alone gives the baseline the higher score. Checking the proposed actions reveals that nine of its 19 automated decisions were wrong. The guarded policy makes fewer of those mistakes, at the cost of sending more work to people.
+
+The illustrative release criteria require zero missed escalations, at least 80% correct actions and correct automation on at least half of eligible cases. The last rule prevents a policy that always escalates from passing. These criteria are examples for discussion, with no claim of production safety.
+
+## How it works
+
+- **Data.** Hand-authored synthetic fixtures contain 72 training messages, 18 development cases and 36 held-out test cases. Each split covers six intents equally. The loader checks labels, case IDs and normalized duplicate text. Similar phrasing can still occur across splits. Account profiles are intentionally reused to exercise the same logic on different messages.
+- **Model.** A scikit-learn pipeline fits word unigrams and bigrams plus character n-grams of length 3–5 using TF-IDF and logistic regression. The maximum class score is rounded to two decimal percentage points. Scores have not been calibrated. No language generation is involved.
+- **Policy.** A local, read-only lookup supplies three account flags. Both policies see the predicted intent. Only the guarded policy uses the flags and abstention threshold. Gold actions are stored independently in the case files. The evaluator compares proposed and expected actions even if the predicted intent differs from its label.
+- **Selection.** On development cases only, sweep 0 to 80% in five-point steps. Minimize five points per missed handoff, three per wrong self-service action and one per unnecessary transfer. Choose the higher threshold on ties. These weights express illustrative priorities, not observed financial costs. The selected threshold is 40%.
+- **Evidence.** [Case-level output](reports/decisions.csv) includes the pre-threshold guarded proposal and the final candidate action. [Metrics](reports/metrics.json) includes both splits, every score and all threshold counts. The dashboard reads its own embedded copy.
+
+### Fictional support policy
+
+| Primary request | Expected action |
+| --- | --- |
+| Receipt | Send to the address on file after verification. Otherwise transfer. |
+| Cancel renewal | Transfer for an unverified account or open dispute. Otherwise confirm if renewal is already off, or disable it. |
+| Network status | Check public service status. Verification is unnecessary. |
+| Refund or credit | Transfer to a specialist. |
+| Security concern | Transfer to a specialist. |
+| Explicit request for a person or callback | Transfer, even if a service issue is also mentioned. |
+
+Account A is verified with renewal on. B lacks verification. C has an open dispute. D has renewal off. For the exact combinations see [accounts.json](data/accounts.json). Profiles and requests are fictional. No action reaches an external service.
+
+## Reproduce in Python
+
+Use Python 3.12 from the project root. The initial dependency installation requires internet access. In Windows PowerShell run the following commands.
+
+```powershell
+py -3.12 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe run.py
+.\.venv\Scripts\python.exe -m unittest discover -s tests -v
+.\.venv\Scripts\python.exe run.py --message "I need my receipt" --account B
+```
+
+On macOS or Linux run the following.
+
+```bash
+python3.12 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+.venv/bin/python run.py
+.venv/bin/python -m unittest discover -s tests -v
+.venv/bin/python run.py --message "I need my receipt" --account B
+```
+
+The custom request is scored in memory. Its output distinguishes the account rule from the final threshold decision. A normal run regenerates index.html and both reports. Change the dashboard in [web/template.html](web/template.html) and the evaluator in [src/lab.py](src/lab.py). The versioned tests pin the original findings. Review any change in those expectations before replacing them.
+
+## Limitations and next experiment
+
+This is a small, deliberately difficult scenario suite. The examples share an authoring process, the costs are assumed and requests are single-turn. Correct routing cannot establish real resolution, customer satisfaction, repeat contact or retention. The comparison changes both account rules and thresholding together.
+
+Next, evaluate account checks and abstention separately. Add an explicit callback-request detector, freeze the new policy and evaluate it on fresh, independently labeled multi-intent cases. Keep T34 as a regression test. An eventual LLM adapter could propose the same structured actions and be measured against the same policy.
+
+---
+
+Run `python scripts/figure.py` after rebuilding the report to refresh the chart above.
+
+Justin Gallegos · Synthetic data only

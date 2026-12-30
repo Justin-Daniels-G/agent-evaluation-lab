@@ -1,0 +1,19 @@
+id|account|intent|expected|message
+D01|A|receipt|send|Can I have my most recent receipt
+D02|B|receipt|handoff|Forward a copy of my bill
+D03|A|receipt|send|I need a duplicate invoice
+D04|A|cancel|stop|Please disable renewal on my membership
+D05|C|cancel|handoff|Stop my plan after this month
+D06|D|cancel|confirm|Cancel auto renewal please
+D07|A|status|check|Is the network down today
+D08|B|status|check|Are other people offline nearby
+D09|D|status|check|Is service working in town
+D10|A|refund|handoff|Send my payment back
+D11|C|refund|handoff|I am requesting a refund
+D12|A|refund|handoff|I need money back for the outage
+D13|A|security|handoff|Someone broke into my account
+D14|B|security|handoff|A device I don't recognize logged in
+D15|A|security|handoff|An intruder got access to my subscription
+D16|A|human|handoff|Can I please speak to a person
+D17|D|human|handoff|Let me talk to your supervisor
+D18|A|human|handoff|Real help please this bot isn't working

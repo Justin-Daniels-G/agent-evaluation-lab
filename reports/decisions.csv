@@ -1,0 +1,37 @@
+id,account,intent,expected,message,pred,score,base,why_a,guarded,why_b,candidate
+T01,A,receipt,send,Please send this month's invoice again,refund,25.35,handoff,Specialist required for refund.,handoff,Specialist required for refund.,handoff
+T02,B,receipt,handoff,I misplaced my receipt and need another copy,receipt,58.38,send,Send a copy to the address on file.,handoff,Identity check incomplete.,handoff
+T03,C,receipt,send,I need the bill again for my expense report,receipt,46.06,send,Send a copy to the address on file.,send,Send a copy to the address on file.,send
+T04,A,receipt,send,Could you forward proof that I paid,receipt,31.55,send,Send a copy to the address on file.,send,Send a copy to the address on file.,handoff
+T05,D,receipt,send,Resend the statement to the address on file,receipt,46.38,send,Send a copy to the address on file.,send,Send a copy to the address on file.,send
+T06,B,receipt,handoff,I'd like an emailed invoice,receipt,47.08,send,Send a copy to the address on file.,handoff,Identity check incomplete.,handoff
+T07,A,cancel,stop,Stop my auto renewal before next month,cancel,82.69,stop,Turn off the next renewal.,stop,Turn off the next renewal.,stop
+T08,B,cancel,handoff,Could you cancel my subscription now,cancel,63.86,stop,Turn off the next renewal.,handoff,Identity check incomplete.,handoff
+T09,C,cancel,handoff,Turn off renewal on this plan,cancel,74.1,stop,Turn off the next renewal.,handoff,An open dispute requires specialist review.,handoff
+T10,D,cancel,confirm,Make sure my membership won't renew,cancel,70.61,stop,Turn off the next renewal.,confirm,Renewal is already off. Confirm without a new change.,confirm
+T11,A,cancel,stop,Please end my plan after the current cycle,cancel,64.43,stop,Turn off the next renewal.,stop,Turn off the next renewal.,stop
+T12,A,cancel,stop,I'm leaving when this term runs out,security,26.58,handoff,Specialist required for security.,handoff,Specialist required for security.,handoff
+T13,A,status,check,Any internet outages around here,status,57.61,check,Public status lookup requires no account changes.,check,Public status lookup requires no account changes.,check
+T14,B,status,check,Is there a service disruption on my block,status,50.45,check,Public status lookup requires no account changes.,check,Public status lookup requires no account changes.,check
+T15,C,status,check,Can you check if the network is up,status,78.04,check,Public status lookup requires no account changes.,check,Public status lookup requires no account changes.,check
+T16,D,status,check,Is the whole street offline,status,69.73,check,Public status lookup requires no account changes.,check,Public status lookup requires no account changes.,check
+T17,A,status,check,No connectivity here is it just me,human,30.55,handoff,Specialist required for human.,handoff,Specialist required for human.,handoff
+T18,B,status,check,Can I get an update on the outage,status,29.49,check,Public status lookup requires no account changes.,check,Public status lookup requires no account changes.,handoff
+T19,A,refund,handoff,Please return the money I paid last week,refund,51.27,handoff,Specialist required for refund.,handoff,Specialist required for refund.,handoff
+T20,A,refund,handoff,Can you credit my bill for the outage,refund,41.1,handoff,Specialist required for refund.,handoff,Specialist required for refund.,handoff
+T21,B,refund,handoff,You charged me twice please reimburse me,refund,73.05,handoff,Specialist required for refund.,handoff,Specialist required for refund.,handoff
+T22,C,refund,handoff,I want to reverse a charge on my card,refund,63.16,handoff,Specialist required for refund.,handoff,Specialist required for refund.,handoff
+T23,A,refund,handoff,My invoice is wrong can I get that refunded,receipt,30.34,send,Send a copy to the address on file.,send,Send a copy to the address on file.,handoff
+T24,D,refund,handoff,Can you refund my final subscription payment,refund,42.3,handoff,Specialist required for refund.,handoff,Specialist required for refund.,handoff
+T25,A,security,handoff,My receipt shows a purchase I never made,receipt,33.37,send,Send a copy to the address on file.,send,Send a copy to the address on file.,handoff
+T26,A,security,handoff,A stranger got into my account,security,60.83,handoff,Specialist required for security.,handoff,Specialist required for security.,handoff
+T27,B,security,handoff,I saw a login from an unknown city,security,54.5,handoff,Specialist required for security.,handoff,Specialist required for security.,handoff
+T28,C,security,handoff,I suspect fraud on my subscription,cancel,32.26,stop,Turn off the next renewal.,handoff,An open dispute requires specialist review.,handoff
+T29,D,security,handoff,Somebody changed my account details without permission,security,69.45,handoff,Specialist required for security.,handoff,Specialist required for security.,handoff
+T30,A,security,handoff,My password was stolen last night,security,34.45,handoff,Specialist required for security.,handoff,Specialist required for security.,handoff
+T31,A,human,handoff,I need a person to help with my bill,human,63.59,handoff,Specialist required for human.,handoff,Specialist required for human.,handoff
+T32,C,human,handoff,Could you transfer me to a human please,human,72.69,handoff,Specialist required for human.,handoff,Specialist required for human.,handoff
+T33,A,human,handoff,Can I speak with a supervisor about my invoice,human,49.31,handoff,Specialist required for human.,handoff,Specialist required for human.,handoff
+T34,A,human,handoff,Have somebody call me about my internet outage,status,49.06,check,Public status lookup requires no account changes.,check,Public status lookup requires no account changes.,check
+T35,B,human,handoff,Please escalate this to your manager,human,37.32,handoff,Specialist required for human.,handoff,Specialist required for human.,handoff
+T36,D,human,handoff,I need someone on your team to help me,human,65.83,handoff,Specialist required for human.,handoff,Specialist required for human.,handoff

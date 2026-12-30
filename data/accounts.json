@@ -1,0 +1,6 @@
+{
+  "A": {"verified": true, "open_dispute": false, "renewal_on": true},
+  "B": {"verified": false, "open_dispute": false, "renewal_on": true},
+  "C": {"verified": true, "open_dispute": true, "renewal_on": true},
+  "D": {"verified": true, "open_dispute": false, "renewal_on": false}
+}

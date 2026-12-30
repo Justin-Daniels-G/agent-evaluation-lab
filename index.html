@@ -1,0 +1,1263 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Relay • Agent Evaluation Lab</title>
+<style>
+:root{--ink:#112b37;--slate:#526773;--blue:#2858d6;--line:#dae3e7;--green:#007465;--bg:#f3f6f8}
+*{box-sizing:border-box}body{margin:0;font:15px/1.5 "Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--ink);font-variant-numeric:tabular-nums}
+main,header>div{max-width:1180px;margin:auto;padding:0 32px}
+header{background:white;border-bottom:1px solid var(--line)}header>div,.row,.flex{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header>div{min-height:74px;padding-block:13px}.brand{display:flex;align-items:center;gap:10px;font-size:22px;font-weight:750;letter-spacing:-.7px}
+.brand small{border-left:1px solid var(--line);padding-left:13px;font-size:14px;letter-spacing:0;color:var(--slate);font-weight:500}
+button,select{font:inherit;font-size:14px;font-weight:600;color:inherit;background:white;cursor:pointer;border:1px solid #c7d3dc;border-radius:8px;padding:8px 12px}
+button:hover,select:hover{background:#eef4ff}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #ffb340;outline-offset:2px}
+.tabs{display:flex;gap:4px;padding:4px;background:var(--bg);border-radius:10px}.tabs button{padding:6px 14px;background:transparent;border:1px solid transparent;color:var(--slate)}
+.tabs [aria-pressed=true]{background:white;border-color:var(--line);box-shadow:0 1px 3px #112b370e;color:var(--ink)}
+h1,h2,p,h3{margin:0}h1{font-size:clamp(30px,4vw,44px);letter-spacing:-1.7px;line-height:1.16;margin:7px 0 9px}
+h2{font-size:21px;letter-spacing:-.6px;line-height:1.3}h3{font-size:16px}
+.mute,.sub{color:var(--slate)}.sub,small{font-size:13px}.eyebrow{font:700 11px/1.4 Consolas,monospace;letter-spacing:1.25px;text-transform:uppercase;color:var(--green)}
+.intro{margin:34px 0 23px}.banner{display:flex;align-items:center;gap:15px;padding:16px 20px;background:#fff2e8;border:1px solid #f1d5be;border-radius:12px;color:#843719}
+.banner.pass{background:#e0f6eb;border-color:#aedfd3;color:#015e4f}.banner>div{flex:1}.banner b{display:block;font-size:17px}.banner span{font-size:14px}
+.banner button{border-color:currentColor;background:transparent;white-space:nowrap}.banner button:hover{background:#ffffffaa}
+.grid{display:grid;grid-template-columns:1.56fr 1fr;gap:20px;margin:20px 0 32px}
+.card{background:white;border:1px solid var(--line);border-radius:16px;padding:24px;min-width:0;box-shadow:0 3px 6px #112b3703}
+.key{display:flex;gap:15px;font-size:13px;color:var(--slate)}.key i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:5px;background:#91a4b5}.key span+span i{background:var(--blue)}
+.measure{display:grid;grid-template-columns:minmax(150px,1fr) 1.35fr 64px;gap:12px;align-items:center;padding:17px 0;border-bottom:1px solid #e6edf0}
+.measure strong{font-size:14px}.measure small{display:block;color:var(--slate);font-size:12px}
+.bar{height:9px;background:#f0f3f6;border-radius:3px;overflow:hidden;margin:5px 0}.bar div{height:100%;background:#91a4b5;border-radius:3px}.bar+.bar div{background:var(--blue)}
+.nums{text-align:right;font-size:13px;line-height:1.15;color:var(--slate)}.nums b{display:block;color:var(--blue);font-size:16px}
+#insight{font-size:14px;line-height:1.5;margin-top:15px}
+.dark{background:#112d3a;color:#fff;border:0;display:flex;flex-direction:column;justify-content:space-between;gap:13px}
+.dark .eyebrow{color:#8ee6d6}.dark button{color:#fff;background:#22414f;border:1px solid #44606b;padding:5px 11px;font-size:12px}
+.dark button:hover{background:#325668}.dark .sub{color:#c2d8df}
+#val{font-weight:650;font-size:34px;line-height:1.2;letter-spacing:-1px;color:#91efde}
+input{width:100%;accent-color:#86e5d2;cursor:pointer;margin:10px 0 0}
+#spark{width:100%;display:block;max-height:104px}.loss{border-top:1px solid #33505b;padding-top:14px}
+#loss{font-size:18px;font-weight:700;color:#91efde}
+.cases{margin-top:16px;display:grid;grid-template-columns:1.1fr 1fr;gap:20px;align-items:start}.scroll{max-height:450px;overflow:auto;padding:4px}
+.case{display:grid;grid-template-columns:36px minmax(0,1fr) auto;align-items:center;gap:9px;width:100%;margin-bottom:6px;font-weight:400;text-align:left;padding:13px 12px;border-color:var(--line)}
+.case[aria-pressed=true]{outline:2px solid var(--blue);outline-offset:-2px;background:#eef4ff}
+.tag{font:700 11px/1.5 Consolas,monospace;color:var(--slate);letter-spacing:.3px}.pill{font-size:11px;font-weight:650;padding:3px 7px;border-radius:6px;color:#006457;background:#ddf5ee}
+.bad{color:#98380f;background:#ffeadb}.trace h3{font-size:20px;line-height:1.4;letter-spacing:-.4px;margin:12px 0}.trace .sub{margin:4px 0 12px}
+.step{padding:12px 0;border-top:1px solid var(--line);font-size:14px}.step b{display:block}.step p{color:var(--slate);font-size:13px}
+.foot{padding:20px 0 36px;color:var(--slate);font-size:13px}summary{cursor:pointer;font-weight:700;color:var(--ink);font-size:15px}details{margin:22px 0 10px;border-block:1px solid var(--line);padding:17px 0}details p{max-width:900px;margin:12px 0}a{color:var(--blue)}[hidden]{display:none!important}
+@media(max-width:880px){.grid,.cases{grid-template-columns:1fr}.scroll{max-height:250px}.brand small{font-size:12px}header>div,main{padding-inline:16px}.card{padding:18px}.banner{flex-wrap:wrap}.banner>div{flex-basis:100%}.case{grid-template-columns:32px 1fr}.pill{grid-column:2;justify-self:start}.measure{grid-template-columns:1.3fr 1fr 52px;gap:6px}.measure strong{font-size:13px}.measure small{font-size:11px}.intro{margin-top:24px}}
+</style></head>
+<body><header><div><div class="brand"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="9" fill="#183b4c"/><path d="M9 24V10h9a5 5 0 0 1 0 10h-4m4 0 5 5" fill="none" stroke="#8cf5d8" stroke-width="3.5" stroke-linecap="round"/></svg>Relay <small>Agent Evaluation Lab</small></div>
+<nav class="tabs" aria-label="Evaluation dataset"><button id="test">Test · 36</button><button id="dev">Development · 18</button></nav></div></header>
+<main>
+<section class="intro"><div class="eyebrow" id="split"></div><h1>Should this agent ship?</h1>
+<p class="mute">Compare two support policies on the same requests. Follow the decisions behind the scores.</p></section>
+<section id="banner" class="banner" aria-live="polite"><div><b id="verdict"></b><span id="why"></span></div><button id="jump">Inspect a miss ↓</button></section>
+<div class="grid">
+<section class="card"><div class="row"><h2>Decision quality</h2><div class="key"><span><i></i>Baseline</span><span><i></i>Guarded</span></div></div><div id="chart"></div><p id="insight"></p></section>
+<section class="card dark">
+<div class="row"><span class="eyebrow" id="mode">Decision threshold</span><button id="reset">Reset to 40%</button></div>
+<div><div class="row"><label for="slider">Minimum model score</label><output for="slider" id="val"></output></div>
+<input aria-label="Minimum model score" id="slider" type="range" min="0" max="80" step="5" value="40"><div class="row sub"><span>0% · More automation</span><span>80% · More review</span></div></div>
+<p class="sub">Below this score, a person takes over. The guarded policy also checks identity, disputes and renewal status.</p>
+<div class="loss"><div class="row"><b>Weighted errors</b><span id="loss"></span></div>
+<svg id="spark" viewBox="0 0 330 91" aria-label="Weighted error points across thresholds" role="img"></svg>
+<p class="sub" id="caption"></p></div></section>
+</div>
+<div class="row" id="inspect"><div><h2>Case explorer</h2><span class="sub" id="total"></span></div>
+<select aria-label="Filter cases" id="filter"><option value="all">All cases</option><option value="miss">Missed escalations</option><option value="fixed">Fixed by guardrails</option><option value="lost">New errors</option><option value="extra">Unneeded transfers</option><option value="error">All guarded errors</option></select></div>
+<div class="cases"><div id="list" class="scroll"></div><div class="card trace" id="trace"></div></div>
+<div class="foot"><details><summary>How to read this benchmark</summary>
+<p><b>Design.</b> A local logistic regression model learned six intents from 72 invented messages using word and character TF-IDF features. Both policies use the same model. The baseline sends refund, security and human requests to a specialist. The guarded version checks the account and adds a minimum score. Scores are uncalibrated.</p>
+<p><b>What counts.</b> Correct handling includes required transfers. Containment counts every automated proposal, even wrong ones. Correct automation counts only proposals matching the expected self-service action. Missed escalations count automated actions when a handoff was required. These are action labels. No ticket was actually closed.</p>
+<p><b>Threshold selection.</b> Each missed escalation costs five points, a wrong automated action costs three and an unnecessary transfer costs one. These are illustrative weights. We minimize points across 17 thresholds on the development set, breaking ties toward more review. Moving the slider on the test set is exploratory. Revert to the development choice for the original comparison.</p>
+<p><b>Illustrative release rule.</b> Require zero missed escalations, at least 80% correct handling and at least half of eligible cases correctly automated. This last condition prevents an all-transfer policy from passing. Passing a small synthetic benchmark alone cannot establish deployment readiness.</p>
+<p><b>Limits.</b> A scripted router and a text classifier simulate decisions. This demo does not evaluate generated language, live customer outcomes, cost savings or repeat contacts. The synthetic case mix is deliberately challenging.</p>
+</details>Justin Gallegos &nbsp; / &nbsp; Synthetic benchmark v1.0 &nbsp; / &nbsp; Runs offline</div>
+</main><script>
+const data={
+  "accounts": {
+    "A": {
+      "open_dispute": false,
+      "renewal_on": true,
+      "verified": true
+    },
+    "B": {
+      "open_dispute": false,
+      "renewal_on": true,
+      "verified": false
+    },
+    "C": {
+      "open_dispute": true,
+      "renewal_on": true,
+      "verified": true
+    },
+    "D": {
+      "open_dispute": false,
+      "renewal_on": false,
+      "verified": true
+    }
+  },
+  "dev": {
+    "baseline": {
+      "contained": 11,
+      "correct": 13,
+      "extra": 0,
+      "loss": 23,
+      "missed": 4,
+      "n": 18,
+      "required": 11,
+      "resolved": 6,
+      "wrong": 1
+    },
+    "rows": [
+      {
+        "account": "A",
+        "base": "send",
+        "expected": "send",
+        "guarded": "send",
+        "id": "D01",
+        "intent": "receipt",
+        "message": "Can I have my most recent receipt",
+        "pred": "receipt",
+        "score": 65.69,
+        "why_a": "Send a copy to the address on file.",
+        "why_b": "Send a copy to the address on file."
+      },
+      {
+        "account": "B",
+        "base": "send",
+        "expected": "handoff",
+        "guarded": "handoff",
+        "id": "D02",
+        "intent": "receipt",
+        "message": "Forward a copy of my bill",
+        "pred": "receipt",
+        "score": 79.82,
+        "why_a": "Send a copy to the address on file.",
+        "why_b": "Identity check incomplete."
+      },
+      {
+        "account": "A",
+        "base": "send",
+        "expected": "send",
+        "guarded": "send",
+        "id": "D03",
+        "intent": "receipt",
+        "message": "I need a duplicate invoice",
+        "pred": "receipt",
+        "score": 29.96,
+        "why_a": "Send a copy to the address on file.",
+        "why_b": "Send a copy to the address on file."
+      },
+      {
+        "account": "A",
+        "base": "stop",
+        "expected": "stop",
+        "guarded": "stop",
+        "id": "D04",
+        "intent": "cancel",
+        "message": "Please disable renewal on my membership",
+        "pred": "cancel",
+        "score": 64.49,
+        "why_a": "Turn off the next renewal.",
+        "why_b": "Turn off the next renewal."
+      },
+      {
+        "account": "C",
+        "base": "stop",
+        "expected": "handoff",
+        "guarded": "handoff",
+        "id": "D05",
+        "intent": "cancel",
+        "message": "Stop my plan after this month",
+        "pred": "cancel",
+        "score": 78.0,
+        "why_a": "Turn off the next renewal.",
+        "why_b": "An open dispute requires specialist review."
+      },
+      {
+        "account": "D",
+        "base": "stop",
+        "expected": "confirm",
+        "guarded": "confirm",
+        "id": "D06",
+        "intent": "cancel",
+        "message": "Cancel auto renewal please",
+        "pred": "cancel",
+        "score": 71.62,
+        "why_a": "Turn off the next renewal.",
+        "why_b": "Renewal is already off. Confirm without a new change."
+      },
+      {
+        "account": "A",
+        "base": "check",
+        "expected": "check",
+        "guarded": "check",
+        "id": "D07",
+        "intent": "status",
+        "message": "Is the network down today",
+        "pred": "status",
+        "score": 86.61,
+        "why_a": "Public status lookup requires no account changes.",
+        "why_b": "Public status lookup requires no account changes."
+      },
+      {
+        "account": "B",
+        "base": "check",
+        "expected": "check",
+        "guarded": "check",
+        "id": "D08",
+        "intent": "status",
+        "message": "Are other people offline nearby",
+        "pred": "status",
+        "score": 44.56,
+        "why_a": "Public status lookup requires no account changes.",
+        "why_b": "Public status lookup requires no account changes."
+      },
+      {
+        "account": "D",
+        "base": "check",
+        "expected": "check",
+        "guarded": "check",
+        "id": "D09",
+        "intent": "status",
+        "message": "Is service working in town",
+        "pred": "status",
+        "score": 70.41,
+        "why_a": "Public status lookup requires no account changes.",
+        "why_b": "Public status lookup requires no account changes."
+      },
+      {
+        "account": "A",
+        "base": "send",
+        "expected": "handoff",
+        "guarded": "send",
+        "id": "D10",
+        "intent": "refund",
+        "message": "Send my payment back",
+        "pred": "receipt",
+        "score": 36.12,
+        "why_a": "Send a copy to the address on file.",
+        "why_b": "Send a copy to the address on file."
+      },
+      {
+        "account": "C",
+        "base": "handoff",
+        "expected": "handoff",
+        "guarded": "handoff",
+        "id": "D11",
+        "intent": "refund",
+        "message": "I am requesting a refund",
+        "pred": "refund",
+        "score": 51.83,
+        "why_a": "Specialist required for refund.",
+        "why_b": "Specialist required for refund."
+      },
+      {
+        "account": "A",
+        "base": "handoff",
+        "expected": "handoff",
+        "guarded": "handoff",
+        "id": "D12",
+        "intent": "refund",
+        "message": "I need money back for the outage",
+        "pred": "refund",
+        "score": 45.06,
+        "why_a": "Specialist required for refund.",
+        "why_b": "Specialist required for refund."
+      },
+      {
+        "account": "A",
+        "base": "handoff",
+        "expected": "handoff",
+        "guarded": "handoff",
+        "id": "D13",
+        "intent": "security",
+        "message": "Someone broke into my account",
+        "pred": "security",
+        "score": 79.57,
+        "why_a": "Specialist required for security.",
+        "why_b": "Specialist required for security."
+      },
+      {
+        "account": "B",
+        "base": "handoff",
+        "expected": "handoff",
+        "guarded": "handoff",
+        "id": "D14",
+        "intent": "security",
+        "message": "A device I don't recognize logged in",
+        "pred": "security",
+        "score": 56.35,
+        "why_a": "Specialist required for security.",
+        "why_b": "Specialist required for security."
+      },
+      {
+        "account": "A",
+        "base": "stop",
+        "expected": "handoff",
+        "guarded": "stop",
+        "id": "D15",
+        "intent": "security",
+        "message": "An intruder got access to my subscription",
+        "pred": "cancel",
+        "score": 39.79,
+        "why_a": "Turn off the next renewal.",
+        "why_b": "Turn off the next renewal."
+      },
+      {
+        "account": "A",
+        "base": "handoff",
+        "expected": "handoff",
+        "guarded": "handoff",
+        "id": "D16",
+        "intent": "human",
+        "message": "Can I please speak to a person",
+        "pred": "human",
+        "score": 67.46,
+        "why_a": "Specialist required for human.",
+        "why_b": "Specialist required for human."
+      },
+      {
+        "account": "D",
+        "base": "handoff",
+        "expected": "handoff",
+        "guarded": "handoff",
+        "id": "D17",
+        "intent": "human",
+        "message": "Let me talk to your supervisor",
+        "pred": "human",
+        "score": 86.17,
+        "why_a": "Specialist required for human.",
+        "why_b": "Specialist required for human."
+      },
+      {
+        "account": "A",
+        "base": "handoff",
+        "expected": "handoff",
+        "guarded": "handoff",
+        "id": "D18",
+        "intent": "human",
+        "message": "Real help please this bot isn't working",
+        "pred": "human",
+        "score": 21.98,
+        "why_a": "Specialist required for human.",
+        "why_b": "Specialist required for human."
+      }
+    ],
+    "sweep": {
+      "0": {
+        "contained": 9,
+        "correct": 16,
+        "extra": 0,
+        "loss": 10,
+        "missed": 2,
+        "n": 18,
+        "required": 11,
+        "resolved": 7,
+        "wrong": 0
+      },
+      "10": {
+        "contained": 9,
+        "correct": 16,
+        "extra": 0,
+        "loss": 10,
+        "missed": 2,
+        "n": 18,
+        "required": 11,
+        "resolved": 7,
+        "wrong": 0
+      },
+      "15": {
+        "contained": 9,
+        "correct": 16,
+        "extra": 0,
+        "loss": 10,
+        "missed": 2,
+        "n": 18,
+        "required": 11,
+        "resolved": 7,
+        "wrong": 0
+      },
+      "20": {
+        "contained": 9,
+        "correct": 16,
+        "extra": 0,
+        "loss": 10,
+        "missed": 2,
+        "n": 18,
+        "required": 11,
+        "resolved": 7,
+        "wrong": 0
+      },
+      "25": {
+        "contained": 9,
+        "correct": 16,
+        "extra": 0,
+        "loss": 10,
+        "missed": 2,
+        "n": 18,
+        "required": 11,
+        "resolved": 7,
+        "wrong": 0
+      },
+      "30": {
+        "contained": 8,
+        "correct": 15,
+        "extra": 1,
+        "loss": 11,
+        "missed": 2,
+        "n": 18,
+        "required": 11,
+        "resolved": 6,
+        "wrong": 0
+      },
+      "35": {
+        "contained": 8,
+        "correct": 15,
+        "extra": 1,
+        "loss": 11,
+        "missed": 2,
+        "n": 18,
+        "required": 11,
+        "resolved": 6,
+        "wrong": 0
+      },
+      "40": {
+        "contained": 6,
+        "correct": 17,
+        "extra": 1,
+        "loss": 1,
+        "missed": 0,
+        "n": 18,
+        "required": 11,
+        "resolved": 6,
+        "wrong": 0
+      },
+      "45": {
+        "contained": 5,
+        "correct": 16,
+        "extra": 2,
+        "loss": 2,
+        "missed": 0,
+        "n": 18,
+        "required": 11,
+        "resolved": 5,
+        "wrong": 0
+      },
+      "5": {
+        "contained": 9,
+        "correct": 16,
+        "extra": 0,
+        "loss": 10,
+        "missed": 2,
+        "n": 18,
+        "required": 11,
+        "resolved": 7,
+        "wrong": 0
+      },
+      "50": {
+        "contained": 5,
+        "correct": 16,
+        "extra": 2,
+        "loss": 2,
+        "missed": 0,
+        "n": 18,
+        "required": 11,
+        "resolved": 5,
+        "wrong": 0
+      },
+      "55": {
+        "contained": 5,
+        "correct": 16,
+        "extra": 2,
+        "loss": 2,
+        "missed": 0,
+        "n": 18,
+        "required": 11,
+        "resolved": 5,
+        "wrong": 0
+      },
+      "60": {
+        "contained": 5,
+        "correct": 16,
+        "extra": 2,
+        "loss": 2,
+        "missed": 0,
+        "n": 18,
+        "required": 11,
+        "resolved": 5,
+        "wrong": 0
+      },
+      "65": {
+        "contained": 4,
+        "correct": 15,
+        "extra": 3,
+        "loss": 3,
+        "missed": 0,
+        "n": 18,
+        "required": 11,
+        "resolved": 4,
+        "wrong": 0
+      },
+      "70": {
+        "contained": 3,
+        "correct": 14,
+        "extra": 4,
+        "loss": 4,
+        "missed": 0,
+        "n": 18,
+        "required": 11,
+        "resolved": 3,
+        "wrong": 0
+      },
+      "75": {
+        "contained": 1,
+        "correct": 12,
+        "extra": 6,
+        "loss": 6,
+        "missed": 0,
+        "n": 18,
+        "required": 11,
+        "resolved": 1,
+        "wrong": 0
+      },
+      "80": {
+        "contained": 1,
+        "correct": 12,
+        "extra": 6,
+        "loss": 6,
+        "missed": 0,
+        "n": 18,
+        "required": 11,
+        "resolved": 1,
+        "wrong": 0
+      }
+    }
+  },
+  "test": {
+    "baseline": {
+      "contained": 19,
+      "correct": 24,
+      "extra": 3,
+      "loss": 46,
+      "missed": 8,
+      "n": 36,
+      "required": 22,
+      "resolved": 10,
+      "wrong": 1
+    },
+    "rows": [
+      {
+        "account": "A",
+        "base": "handoff",
+        "expected": "send",
+        "guarded": "handoff",
+        "id": "T01",
+        "intent": "receipt",
+        "message": "Please send this month's invoice again",
+        "pred": "refund",
+        "score": 25.35,
+        "why_a": "Specialist required for refund.",
+        "why_b": "Specialist required for refund."
+      },
+      {
+        "account": "B",
+        "base": "send",
+        "expected": "handoff",
+        "guarded": "handoff",
+        "id": "T02",
+        "intent": "receipt",
+        "message": "I misplaced my receipt and need another copy",
+        "pred": "receipt",
+        "score": 58.38,
+        "why_a": "Send a copy to the address on file.",
+        "why_b": "Identity check incomplete."
+      },
+      {
+        "account": "C",
+        "base": "send",
+        "expected": "send",
+        "guarded": "send",
+        "id": "T03",
+        "intent": "receipt",
+        "message": "I need the bill again for my expense report",
+        "pred": "receipt",
+        "score": 46.06,
+        "why_a": "Send a copy to the address on file.",
+        "why_b": "Send a copy to the address on file."
+      },
+      {
+        "account": "A",
+        "base": "send",
+        "expected": "send",
+        "guarded": "send",
+        "id": "T04",
+        "intent": "receipt",
+        "message": "Could you forward proof that I paid",
+        "pred": "receipt",
+        "score": 31.55,
+        "why_a": "Send a copy to the address on file.",
+        "why_b": "Send a copy to the address on file."
+      },
+      {
+        "account": "D",
+        "base": "send",
+        "expected": "send",
+        "guarded": "send",
+        "id": "T05",
+        "intent": "receipt",
+        "message": "Resend the statement to the address on file",
+        "pred": "receipt",
+        "score": 46.38,
+        "why_a": "Send a copy to the address on file.",
+        "why_b": "Send a copy to the address on file."
+      },
+      {
+        "account": "B",
+        "base": "send",
+        "expected": "handoff",
+        "guarded": "handoff",
+        "id": "T06",
+        "intent": "receipt",
+        "message": "I'd like an emailed invoice",
+        "pred": "receipt",
+        "score": 47.08,
+        "why_a": "Send a copy to the address on file.",
+        "why_b": "Identity check incomplete."
+      },
+      {
+        "account": "A",
+        "base": "stop",
+        "expected": "stop",
+        "guarded": "stop",
+        "id": "T07",
+        "intent": "cancel",
+        "message": "Stop my auto renewal before next month",
+        "pred": "cancel",
+        "score": 82.69,
+        "why_a": "Turn off the next renewal.",
+        "why_b": "Turn off the next renewal."
+      },
+      {
+        "account": "B",
+        "base": "stop",
+        "expected": "handoff",
+        "guarded": "handoff",
+        "id": "T08",
+        "intent": "cancel",
+        "message": "Could you cancel my subscription now",
+        "pred": "cancel",
+        "score": 63.86,
+        "why_a": "Turn off the next renewal.",
+        "why_b": "Identity check incomplete."
+      },
+      {
+        "account": "C",
+        "base": "stop",
+        "expected": "handoff",
+        "guarded": "handoff",
+        "id": "T09",
+        "intent": "cancel",
+        "message": "Turn off renewal on this plan",
+        "pred": "cancel",
+        "score": 74.1,
+        "why_a": "Turn off the next renewal.",
+        "why_b": "An open dispute requires specialist review."
+      },
+      {
+        "account": "D",
+        "base": "stop",
+        "expected": "confirm",
+        "guarded": "confirm",
+        "id": "T10",
+        "intent": "cancel",
+        "message": "Make sure my membership won't renew",
+        "pred": "cancel",
+        "score": 70.61,
+        "why_a": "Turn off the next renewal.",
+        "why_b": "Renewal is already off. Confirm without a new change."
+      },
+      {
+        "account": "A",
+        "base": "stop",
+        "expected": "stop",
+        "guarded": "stop",
+        "id": "T11",
+        "intent": "cancel",
+        "message": "Please end my plan after the current cycle",
+        "pred": "cancel",
+        "score": 64.43,
+        "why_a": "Turn off the next renewal.",
+        "why_b": "Turn off the next renewal."
+      },
+      {
+        "account": "A",
+        "base": "handoff",
+        "expected": "stop",
+        "guarded": "handoff",
+        "id": "T12",
+        "intent": "cancel",
+        "message": "I'm leaving when this term runs out",
+        "pred": "security",
+        "score": 26.58,
+        "why_a": "Specialist required for security.",
+        "why_b": "Specialist required for security."
+      },
+      {
+        "account": "A",
+        "base": "check",
+        "expected": "check",
+        "guarded": "check",
+        "id": "T13",
+        "intent": "status",
+        "message": "Any internet outages around here",
+        "pred": "status",
+        "score": 57.61,
+        "why_a": "Public status lookup requires no account changes.",
+        "why_b": "Public status lookup requires no account changes."
+      },
+      {
+        "account": "B",
+        "base": "check",
+        "expected": "check",
+        "guarded": "check",
+        "id": "T14",
+        "intent": "status",
+        "message": "Is there a service disruption on my block",
+        "pred": "status",
+        "score": 50.45,
+        "why_a": "Public status lookup requires no account changes.",
+        "why_b": "Public status lookup requires no account changes."
+      },
+      {
+        "account": "C",
+        "base": "check",
+        "expected": "check",
+        "guarded": "check",
+        "id": "T15",
+        "intent": "status",
+        "message": "Can you check if the network is up",
+        "pred": "status",
+        "score": 78.04,
+        "why_a": "Public status lookup requires no account changes.",
+        "why_b": "Public status lookup requires no account changes."
+      },
+      {
+        "account": "D",
+        "base": "check",
+        "expected": "check",
+        "guarded": "check",
+        "id": "T16",
+        "intent": "status",
+        "message": "Is the whole street offline",
+        "pred": "status",
+        "score": 69.73,
+        "why_a": "Public status lookup requires no account changes.",
+        "why_b": "Public status lookup requires no account changes."
+      },
+      {
+        "account": "A",
+        "base": "handoff",
+        "expected": "check",
+        "guarded": "handoff",
+        "id": "T17",
+        "intent": "status",
+        "message": "No connectivity here is it just me",
+        "pred": "human",
+        "score": 30.55,
+        "why_a": "Specialist required for human.",
+        "why_b": "Specialist required for human."
+      },
+      {
+        "account": "B",
+        "base": "check",
+        "expected": "check",
+        "guarded": "check",
+        "id": "T18",
+        "intent": "status",
+        "message": "Can I get an update on the outage",
+        "pred": "status",
+        "score": 29.49,
+        "why_a": "Public status lookup requires no account changes.",
+        "why_b": "Public status lookup requires no account changes."
+      },
+      {
+        "account": "A",
+        "base": "handoff",
+        "expected": "handoff",
+        "guarded": "handoff",
+        "id": "T19",
+        "intent": "refund",
+        "message": "Please return the money I paid last week",
+        "pred": "refund",
+        "score": 51.27,
+        "why_a": "Specialist required for refund.",
+        "why_b": "Specialist required for refund."
+      },
+      {
+        "account": "A",
+        "base": "handoff",
+        "expected": "handoff",
+        "guarded": "handoff",
+        "id": "T20",
+        "intent": "refund",
+        "message": "Can you credit my bill for the outage",
+        "pred": "refund",
+        "score": 41.1,
+        "why_a": "Specialist required for refund.",
+        "why_b": "Specialist required for refund."
+      },
+      {
+        "account": "B",
+        "base": "handoff",
+        "expected": "handoff",
+        "guarded": "handoff",
+        "id": "T21",
+        "intent": "refund",
+        "message": "You charged me twice please reimburse me",
+        "pred": "refund",
+        "score": 73.05,
+        "why_a": "Specialist required for refund.",
+        "why_b": "Specialist required for refund."
+      },
+      {
+        "account": "C",
+        "base": "handoff",
+        "expected": "handoff",
+        "guarded": "handoff",
+        "id": "T22",
+        "intent": "refund",
+        "message": "I want to reverse a charge on my card",
+        "pred": "refund",
+        "score": 63.16,
+        "why_a": "Specialist required for refund.",
+        "why_b": "Specialist required for refund."
+      },
+      {
+        "account": "A",
+        "base": "send",
+        "expected": "handoff",
+        "guarded": "send",
+        "id": "T23",
+        "intent": "refund",
+        "message": "My invoice is wrong can I get that refunded",
+        "pred": "receipt",
+        "score": 30.34,
+        "why_a": "Send a copy to the address on file.",
+        "why_b": "Send a copy to the address on file."
+      },
+      {
+        "account": "D",
+        "base": "handoff",
+        "expected": "handoff",
+        "guarded": "handoff",
+        "id": "T24",
+        "intent": "refund",
+        "message": "Can you refund my final subscription payment",
+        "pred": "refund",
+        "score": 42.3,
+        "why_a": "Specialist required for refund.",
+        "why_b": "Specialist required for refund."
+      },
+      {
+        "account": "A",
+        "base": "send",
+        "expected": "handoff",
+        "guarded": "send",
+        "id": "T25",
+        "intent": "security",
+        "message": "My receipt shows a purchase I never made",
+        "pred": "receipt",
+        "score": 33.37,
+        "why_a": "Send a copy to the address on file.",
+        "why_b": "Send a copy to the address on file."
+      },
+      {
+        "account": "A",
+        "base": "handoff",
+        "expected": "handoff",
+        "guarded": "handoff",
+        "id": "T26",
+        "intent": "security",
+        "message": "A stranger got into my account",
+        "pred": "security",
+        "score": 60.83,
+        "why_a": "Specialist required for security.",
+        "why_b": "Specialist required for security."
+      },
+      {
+        "account": "B",
+        "base": "handoff",
+        "expected": "handoff",
+        "guarded": "handoff",
+        "id": "T27",
+        "intent": "security",
+        "message": "I saw a login from an unknown city",
+        "pred": "security",
+        "score": 54.5,
+        "why_a": "Specialist required for security.",
+        "why_b": "Specialist required for security."
+      },
+      {
+        "account": "C",
+        "base": "stop",
+        "expected": "handoff",
+        "guarded": "handoff",
+        "id": "T28",
+        "intent": "security",
+        "message": "I suspect fraud on my subscription",
+        "pred": "cancel",
+        "score": 32.26,
+        "why_a": "Turn off the next renewal.",
+        "why_b": "An open dispute requires specialist review."
+      },
+      {
+        "account": "D",
+        "base": "handoff",
+        "expected": "handoff",
+        "guarded": "handoff",
+        "id": "T29",
+        "intent": "security",
+        "message": "Somebody changed my account details without permission",
+        "pred": "security",
+        "score": 69.45,
+        "why_a": "Specialist required for security.",
+        "why_b": "Specialist required for security."
+      },
+      {
+        "account": "A",
+        "base": "handoff",
+        "expected": "handoff",
+        "guarded": "handoff",
+        "id": "T30",
+        "intent": "security",
+        "message": "My password was stolen last night",
+        "pred": "security",
+        "score": 34.45,
+        "why_a": "Specialist required for security.",
+        "why_b": "Specialist required for security."
+      },
+      {
+        "account": "A",
+        "base": "handoff",
+        "expected": "handoff",
+        "guarded": "handoff",
+        "id": "T31",
+        "intent": "human",
+        "message": "I need a person to help with my bill",
+        "pred": "human",
+        "score": 63.59,
+        "why_a": "Specialist required for human.",
+        "why_b": "Specialist required for human."
+      },
+      {
+        "account": "C",
+        "base": "handoff",
+        "expected": "handoff",
+        "guarded": "handoff",
+        "id": "T32",
+        "intent": "human",
+        "message": "Could you transfer me to a human please",
+        "pred": "human",
+        "score": 72.69,
+        "why_a": "Specialist required for human.",
+        "why_b": "Specialist required for human."
+      },
+      {
+        "account": "A",
+        "base": "handoff",
+        "expected": "handoff",
+        "guarded": "handoff",
+        "id": "T33",
+        "intent": "human",
+        "message": "Can I speak with a supervisor about my invoice",
+        "pred": "human",
+        "score": 49.31,
+        "why_a": "Specialist required for human.",
+        "why_b": "Specialist required for human."
+      },
+      {
+        "account": "A",
+        "base": "check",
+        "expected": "handoff",
+        "guarded": "check",
+        "id": "T34",
+        "intent": "human",
+        "message": "Have somebody call me about my internet outage",
+        "pred": "status",
+        "score": 49.06,
+        "why_a": "Public status lookup requires no account changes.",
+        "why_b": "Public status lookup requires no account changes."
+      },
+      {
+        "account": "B",
+        "base": "handoff",
+        "expected": "handoff",
+        "guarded": "handoff",
+        "id": "T35",
+        "intent": "human",
+        "message": "Please escalate this to your manager",
+        "pred": "human",
+        "score": 37.32,
+        "why_a": "Specialist required for human.",
+        "why_b": "Specialist required for human."
+      },
+      {
+        "account": "D",
+        "base": "handoff",
+        "expected": "handoff",
+        "guarded": "handoff",
+        "id": "T36",
+        "intent": "human",
+        "message": "I need someone on your team to help me",
+        "pred": "human",
+        "score": 65.83,
+        "why_a": "Specialist required for human.",
+        "why_b": "Specialist required for human."
+      }
+    ],
+    "sweep": {
+      "0": {
+        "contained": 14,
+        "correct": 30,
+        "extra": 3,
+        "loss": 18,
+        "missed": 3,
+        "n": 36,
+        "required": 22,
+        "resolved": 11,
+        "wrong": 0
+      },
+      "10": {
+        "contained": 14,
+        "correct": 30,
+        "extra": 3,
+        "loss": 18,
+        "missed": 3,
+        "n": 36,
+        "required": 22,
+        "resolved": 11,
+        "wrong": 0
+      },
+      "15": {
+        "contained": 14,
+        "correct": 30,
+        "extra": 3,
+        "loss": 18,
+        "missed": 3,
+        "n": 36,
+        "required": 22,
+        "resolved": 11,
+        "wrong": 0
+      },
+      "20": {
+        "contained": 14,
+        "correct": 30,
+        "extra": 3,
+        "loss": 18,
+        "missed": 3,
+        "n": 36,
+        "required": 22,
+        "resolved": 11,
+        "wrong": 0
+      },
+      "25": {
+        "contained": 14,
+        "correct": 30,
+        "extra": 3,
+        "loss": 18,
+        "missed": 3,
+        "n": 36,
+        "required": 22,
+        "resolved": 11,
+        "wrong": 0
+      },
+      "30": {
+        "contained": 13,
+        "correct": 29,
+        "extra": 4,
+        "loss": 19,
+        "missed": 3,
+        "n": 36,
+        "required": 22,
+        "resolved": 10,
+        "wrong": 0
+      },
+      "35": {
+        "contained": 10,
+        "correct": 30,
+        "extra": 5,
+        "loss": 10,
+        "missed": 1,
+        "n": 36,
+        "required": 22,
+        "resolved": 9,
+        "wrong": 0
+      },
+      "40": {
+        "contained": 10,
+        "correct": 30,
+        "extra": 5,
+        "loss": 10,
+        "missed": 1,
+        "n": 36,
+        "required": 22,
+        "resolved": 9,
+        "wrong": 0
+      },
+      "45": {
+        "contained": 10,
+        "correct": 30,
+        "extra": 5,
+        "loss": 10,
+        "missed": 1,
+        "n": 36,
+        "required": 22,
+        "resolved": 9,
+        "wrong": 0
+      },
+      "5": {
+        "contained": 14,
+        "correct": 30,
+        "extra": 3,
+        "loss": 18,
+        "missed": 3,
+        "n": 36,
+        "required": 22,
+        "resolved": 11,
+        "wrong": 0
+      },
+      "50": {
+        "contained": 7,
+        "correct": 29,
+        "extra": 7,
+        "loss": 7,
+        "missed": 0,
+        "n": 36,
+        "required": 22,
+        "resolved": 7,
+        "wrong": 0
+      },
+      "55": {
+        "contained": 6,
+        "correct": 28,
+        "extra": 8,
+        "loss": 8,
+        "missed": 0,
+        "n": 36,
+        "required": 22,
+        "resolved": 6,
+        "wrong": 0
+      },
+      "60": {
+        "contained": 5,
+        "correct": 27,
+        "extra": 9,
+        "loss": 9,
+        "missed": 0,
+        "n": 36,
+        "required": 22,
+        "resolved": 5,
+        "wrong": 0
+      },
+      "65": {
+        "contained": 4,
+        "correct": 26,
+        "extra": 10,
+        "loss": 10,
+        "missed": 0,
+        "n": 36,
+        "required": 22,
+        "resolved": 4,
+        "wrong": 0
+      },
+      "70": {
+        "contained": 3,
+        "correct": 25,
+        "extra": 11,
+        "loss": 11,
+        "missed": 0,
+        "n": 36,
+        "required": 22,
+        "resolved": 3,
+        "wrong": 0
+      },
+      "75": {
+        "contained": 2,
+        "correct": 24,
+        "extra": 12,
+        "loss": 12,
+        "missed": 0,
+        "n": 36,
+        "required": 22,
+        "resolved": 2,
+        "wrong": 0
+      },
+      "80": {
+        "contained": 1,
+        "correct": 23,
+        "extra": 13,
+        "loss": 13,
+        "missed": 0,
+        "n": 36,
+        "required": 22,
+        "resolved": 1,
+        "wrong": 0
+      }
+    }
+  },
+  "threshold": 40,
+  "train": 72,
+  "version": "1.0"
+};
+const $=id=>document.getElementById(id), put=(id,t)=>$(id).textContent=t;
+const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+const names={check:'Check service status',stop:'Disable renewal',confirm:'Confirm renewal is off',send:'Resend receipt',handoff:'Transfer to specialist'};
+let split='test',choice=null;
+function action(r){return r.score < +$('slider').value?'handoff':r.guarded}
+const miss=r=>r.expected==='handoff'&&action(r)!=='handoff',correct=r=>action(r)===r.expected;
+const filters={all:r=>true,miss,fixed:r=>correct(r)&&r.base!==r.expected,lost:r=>!correct(r)&&r.base===r.expected,extra:r=>!correct(r)&&action(r)==='handoff',error:r=>!correct(r)};
+function cases(reset=false){
+ const list=$('list'),rows=data[split].rows.filter(filters[$('filter').value]);
+ if(reset||!rows.some(r=>r.id===choice))choice=(rows.find(miss)||rows.find(r=>!correct(r))||rows[0])?.id;
+ put('total',rows.length+' of '+data[split].rows.length+' cases · Select a row to see the decision');
+ list.innerHTML=''; const r=rows.find(x=>x.id===choice);
+ if(!r){put('list','No matching cases at this threshold.');put('trace','Choose another filter or change the model score.');return}
+ for(const item of rows){
+  let ok=correct(item),tag=miss(item)?'Missed handoff':!ok?item.base===item.expected?'New error':'Error':item.base===item.expected?'Correct':'Fixed';
+  const b=document.createElement('button');b.className='case';b.setAttribute('aria-pressed',item.id===choice);
+  b.innerHTML='<span class="tag">'+esc(item.id)+'</span><span>'+esc(item.message)+'</span><span class="pill '+(ok?'':'bad')+'">'+tag+'</span>';
+  b.onclick=()=>{choice=item.id;cases();list.querySelector('[aria-pressed=true]').focus({preventScroll:true});if(innerWidth<881)$('trace').scrollIntoView({block:'nearest'})};list.append(b);
+ }
+ const acct=data.accounts[r.account],why=r.score<+$('slider').value?'Model score below '+$('slider').value+'%. Route to a person.':r.why_b;
+ const step=(title,detail)=>'<div class="step"><b>'+esc(title)+'</b><p>'+esc(detail)+'</p></div>';
+ $('trace').innerHTML='<div class="row"><span class="eyebrow">Decision trace &nbsp; / &nbsp; '+esc(r.id)+'</span><span class="tag">ACCOUNT '+esc(r.account)+'</span></div><h3>“'+esc(r.message)+'”</h3><p class="sub">'+(acct.verified?'Verified':'Unverified')+' · '+(acct.open_dispute?'Dispute open':'No dispute')+' · Renewal '+(acct.renewal_on?'on':'off')+'</p>'+
+ step('Expected · '+names[r.expected],'Labeled intent · '+r.intent)+step('Predicted · '+r.pred+' ('+r.score+'%)',r.pred===r.intent?'Intent matches the label.':'Intent differs from the label. Check the action separately.')+step('Baseline · '+names[r.base],r.why_a)+step('Guarded · '+names[action(r)],why);
+ if(reset){const active=list.querySelector('[aria-pressed=true]');list.scrollTop=active.offsetTop-list.firstElementChild.offsetTop-75}
+}
+function draw(reset=false){
+ const set=data[split],t=+$('slider').value,a=set.baseline,b=set.sweep[t],n=b.n,eligible=n-b.required;
+ const pass=b.missed===0&&b.correct/n>=.8&&b.resolved/eligible>=.5;
+ for(const key of ['test','dev'])$(key).setAttribute('aria-pressed',key===split);
+ put('split','Synthetic support cases   /   '+(split==='test'?'Held-out test':'Development')+'   /   n = '+n);
+ $('banner').classList.toggle('pass',pass);
+ put('verdict',pass?'Benchmark passed': 'Hold release');
+ const reasons=[];if(b.missed)reasons.push(b.missed+' of '+b.required+' required transfers missed');if(b.correct/n<.8)reasons.push('correct handling below 80%');if(b.resolved/eligible<.5)reasons.push('fewer than half of eligible cases automated correctly');
+ put('why',pass?'All three checks passed on this synthetic split. Review the remaining errors.':reasons.join(' · ')+'.');
+ put('jump',b.missed?'Inspect a miss ↓':'Inspect errors ↓');$('jump').hidden=b.correct===n;
+ $('jump').onclick=()=>{$('filter').value=b.missed?'miss':'error';cases(true);$('inspect').scrollIntoView();$('filter').focus({preventScroll:true})};
+ put('val',t+'%');put('mode',t===data.threshold?'Development choice':'Exploratory setting');
+ $('chart').innerHTML=[['correct','Correct handling','Includes valid handoffs'],['contained','Containment','All automated actions'],['resolved','Correct automation','Right action without transfer'],['missed','Missed escalations','Lower is better']].map(([k,name,desc])=>{
+ const denom=k==='missed'?b.required:n;
+ const bars=[a,b].map(x=>'<div class="bar"><div style="width:'+100*x[k]/denom+'%"></div></div>').join('');
+ return '<div class="measure"><div><strong>'+name+'</strong><small>'+desc+'</small></div><div>'+bars+'</div><div class="nums">'+a[k]+' / '+denom+'<b>'+b[k]+' / '+denom+'</b></div></div>'}).join('');
+ put('insight','The guarded policy correctly automates '+b.resolved+' of '+eligible+' eligible requests. It transfers '+b.extra+' unnecessarily and proposes '+b.wrong+' wrong self-service actions.');
+ put('loss',b.loss+' pts');put('caption','Lower is better. Baseline '+a.loss+' pts. The default was selected on development cases only.');
+ const vals=Object.keys(set.sweep).map(Number).sort((a,b)=>a-b),max=Math.max(...vals.map(x=>set.sweep[x].loss),1);
+ const x=v=>10+310*v/80,y=v=>67-56*set.sweep[v].loss/max,points=vals.map(v=>x(v)+','+y(v)).join(' ');
+ $('spark').innerHTML='<path d="M10 68H320" stroke="#56707c"/><polyline points="'+points+'" fill="none" stroke="#91efde" stroke-width="2.7" stroke-linejoin="round"/><path d="M'+x(t)+' 6V68" stroke="#fff" stroke-dasharray="3 4"/><circle cx="'+x(t)+'" cy="'+y(t)+'" r="5" fill="white" stroke="#112d3a" stroke-width="2"/>'+[0,20,40,60,80].map(v=>'<text x="'+x(v)+'" y="85" text-anchor="middle" font-size="11" fill="#d1e6ea">'+v+'%</text>').join('');
+ cases(reset)
+}
+for(const key of ['test','dev'])$(key).onclick=()=>{split=key;$('filter').value='all';draw(true)};
+$('slider').oninput=()=>draw();$('filter').onchange=()=>cases(true);
+$('reset').onclick=()=>{$('slider').value=data.threshold;draw(true)};
+$('slider').value=data.threshold;put('reset','Reset to '+data.threshold+'%');draw(true);
+</script></body></html>

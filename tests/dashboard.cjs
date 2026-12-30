@@ -1,0 +1,33 @@
+const fs=require('fs'),assert=require('assert');
+const html=fs.readFileSync('index.html','utf8'),script=html.split('<script>')[1].split('</script>')[0];
+const elements=new Map();
+class Element{
+ constructor(){this.options={};this.rows=[];this.offsetTop=20;this.classList={toggle(){}}}
+ set innerHTML(str){this.rows=[];this.html=str}
+ get innerHTML(){return this.html}
+ setAttribute(k,v){this.options[k]=String(v)}
+ append(e){this.rows.push(e)}
+ get firstElementChild(){return this.rows[0]}
+ querySelector(k){return this.rows.find(e=>e.options['aria-pressed']==='true')}
+ scrollIntoView(){}focus(){}
+}
+for(const match of html.matchAll(/ id="([^"]+)"/g))elements.set(match[1],new Element());
+elements.get('filter').value='all';
+const document={getElementById:id=>elements.get(id),createElement:()=>new Element()},innerWidth=1300;
+eval(script+`
+assert($('trace').innerHTML.includes('T34'));$('jump').onclick();assert.equal($('list').rows.length,1);
+$('filter').value='lost';$('filter').onchange();assert.equal($('list').rows.length,2);
+$('list').rows[0].onclick();assert($('trace').innerHTML.includes('T04'));
+for(let splitName of ['dev','test']){
+ $(splitName).onclick();
+ for(let t=0;t<=80;t+=5){
+  $('slider').value=t;$('slider').oninput();
+  const rows=data[splitName].rows,m=data[splitName].sweep[t];
+  assert.equal(rows.filter(correct).length,m.correct);
+  assert.equal(rows.filter(miss).length,m.missed);
+  assert.equal(rows.filter(x=>action(x)!=='handoff').length,m.contained);
+  for(let k of Object.keys(filters)){$('filter').value=k;$('filter').onchange();assert.equal($('list').rows.length,rows.filter(filters[k]).length);}
+ }
+}
+$('reset').onclick();assert.equal($('slider').value,40);console.log('Dashboard decision & filter checks passed at all 34 split/threshold pairs');
+`)

@@ -1,0 +1,78 @@
+[receipt]
+Email my latest receipt
+Send me a copy of the last invoice
+I want the bill for my records
+Please resend my payment confirmation
+Can I get a receipt for my subscription
+I'd like a copy of my invoice
+I need a copy of my paid bill
+Forward the invoice to my email
+My accountant needs a receipt
+I lost the last statement
+I want proof of payment please
+Email me another copy of my statement
+[cancel]
+Please cancel my plan
+Stop automatic renewal
+Turn off my subscription
+Please end my membership
+Do not renew next month
+I want to stop my subscription after this period
+Cancel at the end of this billing cycle
+Stop renewing my account
+Close my plan when the month ends
+Can you turn off auto renew
+I need to cancel my membership
+Don't bill me for another month
+[status]
+Is there a network outage
+Is service down in my neighborhood
+What's the status of the network
+Check for an outage in my area
+Is the internet working right now
+Is there a service issue locally
+I am offline is there an outage
+Check the network please
+Is anyone else offline
+Internet down in my building
+When is the network coming back
+Check local service status
+[refund]
+I want a refund
+Please give me my money back
+Can you reverse my last payment
+Please reimburse me for this month
+I want to dispute a double charge
+I was billed twice and need a refund
+Give me a credit on my account
+Can I get my money back please
+I paid twice please reverse the duplicate
+Reverse the payment please
+I was overcharged refund the difference
+I want credit for the service interruption
+[security]
+I don't recognize this login
+My account was hacked
+Someone changed my password
+There is a fraudulent charge on my account
+I did not make this purchase
+I never authorized that payment
+Someone took over my account
+I think someone else is using my login
+My account has been compromised
+I think this charge is fraud
+Unknown device signed in
+Unauthorized login on my account
+[human]
+Connect me to a person
+I need a human
+Transfer me to a live agent
+Get a supervisor
+I would like to talk to someone
+Can I talk to an agent
+Please let me speak to a representative
+Get me a real person
+Help me reach a human being
+I need to speak with your team
+Could I talk to a manager
+I need customer support staff
