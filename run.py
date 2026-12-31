@@ -12,13 +12,15 @@ def main():
     parser.add_argument("--message", help="Try a fictional request without changing the fixtures")
     parser.add_argument("--account", choices=ACCOUNTS, default="A")
     args = parser.parse_args()
-    if args.message:
+    if args.message is not None:
+        if not args.message.strip():
+            parser.error("--message must contain text")
         training, splits = load_data()
         model = fit(training)
         dev = [dict(r, **predict(model, r["message"], r["account"])) for r in splits["dev"]]
         t = select_threshold(dev)
         p = predict(model, args.message, args.account)
-        print(json.dumps(dict(p, threshold=t, final_action=decision(p, t)), indent=2))
+        print(json.dumps(explain(p, t), indent=2))
         return
     data, model = benchmark(with_model=True)
     probes = suite(model, data["threshold"])
@@ -44,6 +46,14 @@ def main():
     html = template.read_text(encoding="utf-8").replace("__BENCHMARK__", payload.replace("<", r"\u003c"))
     html = html.replace("__PROBES__", json.dumps(probes, ensure_ascii=False).replace("<", r"\u003c"))
     (ROOT / "index.html").write_text(html, encoding="utf-8")
+
+
+def explain(prediction, threshold):
+    reason = prediction["why_b"]
+    if prediction["score"] < threshold:
+        reason = f"Model score {prediction['score']:.2f}% below {threshold}%. Transfer for review."
+    return dict(prediction, threshold=threshold, final_action=decision(prediction, threshold),
+                final_reason=reason)
 
 
 if __name__ == "__main__":

@@ -1,6 +1,7 @@
 import json
 import unittest
 from collections import Counter
+from run import explain
 
 from src.lab import (
     ACCOUNTS, ROOT, THRESHOLDS, benchmark, decision, evaluate,
@@ -48,6 +49,13 @@ class LabTests(unittest.TestCase):
         self.assertEqual(decision(r, 40), "confirm")
         self.assertEqual(decision(r, 41), "handoff")
         self.assertEqual(decision(r, None), "stop")
+
+    def test_message_explanation_matches_decision(self):
+        example = dict(score=40, guarded="check", why_b="Public status lookup.")
+        self.assertEqual(explain(example, 40)["final_reason"], example["why_b"])
+        review = explain(example, 45)
+        self.assertEqual(review["final_action"], "handoff")
+        self.assertIn("40.00% below 45%", review["final_reason"])
 
     def test_cost_categories(self):
         pairs = [("handoff", "stop"), ("check", "handoff"), ("confirm", "stop"),

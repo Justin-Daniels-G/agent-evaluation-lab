@@ -110,7 +110,7 @@ python3.12 -m venv .venv
 .venv/bin/python run.py --message "I need my receipt" --account B
 ```
 
-The custom request is scored in memory. Its output distinguishes the account rule from the final threshold decision. A normal run regenerates index.html and all four reports. Change the dashboard in [web/template.html](web/template.html) and the evaluator in [src/lab.py](src/lab.py). The versioned tests pin the original findings. Review any change in those expectations before replacing them.
+The custom request is scored in memory. The output shows the proposed account action and the final decision separately. Check `final_reason` to see whether a low score triggered a transfer. A normal run regenerates index.html and all four reports. Change the dashboard in [web/template.html](web/template.html) and the evaluator in [src/lab.py](src/lab.py). The versioned tests pin the original findings. Review any change in those expectations before replacing them.
 
 ## Limitations and next experiment
 
