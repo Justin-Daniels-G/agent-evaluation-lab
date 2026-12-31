@@ -115,7 +115,7 @@ def select_threshold(dev):
     return min(THRESHOLDS, key=lambda t: (evaluate(dev, t)["loss"], -t))
 
 
-def benchmark():
+def benchmark(*, with_model=False):
     training, splits = load_data()
     model = fit(training)
 
@@ -129,4 +129,4 @@ def benchmark():
     for name, rows in (("dev", dev), ("test", test)):
         data[name] = dict(rows=rows, baseline=evaluate(rows, None),
                           sweep={str(t): evaluate(rows, t) for t in THRESHOLDS})
-    return data
+    return (data, model) if with_model else data

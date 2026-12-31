@@ -3,6 +3,7 @@ import argparse
 import csv
 import json
 
+from src.behavior import ablation, suite
 from src.lab import ROOT, ACCOUNTS, benchmark, decision, fit, load_data, predict, select_threshold
 
 
@@ -19,7 +20,8 @@ def main():
         p = predict(model, args.message, args.account)
         print(json.dumps(dict(p, threshold=t, final_action=decision(p, t)), indent=2))
         return
-    data = benchmark()
+    data, model = benchmark(with_model=True)
+    probes = suite(model, data["threshold"])
     payload = json.dumps(data, ensure_ascii=False, sort_keys=True, indent=2)
     reports = ROOT / "reports"
     reports.mkdir(exist_ok=True)
@@ -33,8 +35,14 @@ def main():
         writer = csv.DictWriter(f, fieldnames=list(rows[0]), lineterminator="\n")
         writer.writeheader()
         writer.writerows(rows)
+    with (reports / "behavior.csv").open("w", newline="", encoding="utf-8") as f:
+        writer = csv.DictWriter(f, fieldnames=list(probes[0]), lineterminator="\n")
+        writer.writeheader()
+        writer.writerows(probes)
+    (reports / "ablation.json").write_text(json.dumps(ablation(data), indent=2) + "\n", encoding="utf-8")
     template = ROOT / "web" / "template.html"
     html = template.read_text(encoding="utf-8").replace("__BENCHMARK__", payload.replace("<", r"\u003c"))
+    html = html.replace("__PROBES__", json.dumps(probes, ensure_ascii=False).replace("<", r"\u003c"))
     (ROOT / "index.html").write_text(html, encoding="utf-8")
 
 

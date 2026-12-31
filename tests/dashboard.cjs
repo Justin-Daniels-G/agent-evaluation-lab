@@ -15,6 +15,16 @@ for(const match of html.matchAll(/ id="([^"]+)"/g))elements.set(match[1],new Ele
 elements.get('filter').value='all';
 const document={getElementById:id=>elements.get(id),createElement:()=>new Element()},innerWidth=1300;
 eval(script+`
+for (const base of originals) {
+ for (const v of variations) {
+  $('baseCase').value=base.case;
+  $('changeText').value=v.variant;
+  $('changeText').onchange();
+  const r=probes.find(x=>x.case===base.case&&x.variant===v.variant);
+  assert($('pair').innerHTML.includes(r.message));
+  assert($('pair').innerHTML.includes(names[r.keyword]+(r.keyword_correct?' · Correct':' · Error')));
+ }
+}
 assert($('trace').innerHTML.includes('T34'));$('jump').onclick();assert.equal($('list').rows.length,1);
 $('filter').value='lost';$('filter').onchange();assert.equal($('list').rows.length,2);
 $('list').rows[0].onclick();assert($('trace').innerHTML.includes('T04'));

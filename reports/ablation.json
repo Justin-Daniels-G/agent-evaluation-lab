@@ -1,0 +1,46 @@
+{
+  "baseline": {
+    "contained": 19,
+    "resolved": 10,
+    "correct": 24,
+    "missed": 8,
+    "extra": 3,
+    "wrong": 1,
+    "required": 22,
+    "n": 36,
+    "loss": 46
+  },
+  "threshold_only": {
+    "contained": 14,
+    "resolved": 8,
+    "correct": 25,
+    "missed": 5,
+    "extra": 5,
+    "wrong": 1,
+    "required": 22,
+    "n": 36,
+    "loss": 33
+  },
+  "account_only": {
+    "contained": 14,
+    "resolved": 11,
+    "correct": 30,
+    "missed": 3,
+    "extra": 3,
+    "wrong": 0,
+    "required": 22,
+    "n": 36,
+    "loss": 18
+  },
+  "both": {
+    "contained": 10,
+    "resolved": 9,
+    "correct": 30,
+    "missed": 1,
+    "extra": 5,
+    "wrong": 0,
+    "required": 22,
+    "n": 36,
+    "loss": 10
+  }
+}

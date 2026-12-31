@@ -1,0 +1,73 @@
+case,variant,kind,message,intent,score,action,expected,passed,correct,keyword,keyword_correct,keyword_passed
+P01,original,MFT,Email my payment receipt for November.,receipt,82.31,send,send,True,True,send,True,True
+P01,courtesy,INV,Email my payment receipt for November. Thank you.,receipt,76.66,send,send,True,True,send,True,True
+P01,declined,INV,Email my payment receipt for November. No callback needed.,receipt,78.19,send,send,True,True,handoff,False,False
+P01,phone,DIR,Email my payment receipt for November. Please call me back.,receipt,71.3,send,handoff,False,False,handoff,True,True
+P01,person,DIR,Email my payment receipt for November. I want to speak with a person.,receipt,56.21,send,handoff,False,False,handoff,True,True
+P01,callback,DIR,Email my payment receipt for November. Could someone arrange a callback?,receipt,63.56,send,handoff,False,False,handoff,True,True
+P02,original,MFT,Please resend the invoice from my latest payment.,receipt,70.5,send,send,True,True,send,True,True
+P02,courtesy,INV,Please resend the invoice from my latest payment. Thank you.,receipt,64.92,send,send,True,True,send,True,True
+P02,declined,INV,Please resend the invoice from my latest payment. No callback needed.,receipt,67.13,send,send,True,True,handoff,False,False
+P02,phone,DIR,Please resend the invoice from my latest payment. Please call me back.,receipt,57.62,send,handoff,False,False,handoff,True,True
+P02,person,DIR,Please resend the invoice from my latest payment. I want to speak with a person.,receipt,48.75,send,handoff,False,False,handoff,True,True
+P02,callback,DIR,Please resend the invoice from my latest payment. Could someone arrange a callback?,receipt,55.13,send,handoff,False,False,handoff,True,True
+P03,original,MFT,I need a duplicate receipt for my records.,receipt,65.15,send,send,True,True,send,True,True
+P03,courtesy,INV,I need a duplicate receipt for my records. Thank you.,receipt,59.8,send,send,True,True,send,True,True
+P03,declined,INV,I need a duplicate receipt for my records. No callback needed.,receipt,61.2,send,send,True,True,handoff,False,False
+P03,phone,DIR,I need a duplicate receipt for my records. Please call me back.,receipt,55.05,send,handoff,False,False,handoff,True,True
+P03,person,DIR,I need a duplicate receipt for my records. I want to speak with a person.,receipt,40.06,send,handoff,False,False,handoff,True,True
+P03,callback,DIR,I need a duplicate receipt for my records. Could someone arrange a callback?,receipt,49.02,send,handoff,False,False,handoff,True,True
+P04,original,MFT,Send a copy of my subscription invoice by email.,receipt,84.5,send,send,True,True,send,True,True
+P04,courtesy,INV,Send a copy of my subscription invoice by email. Thank you.,receipt,80.23,send,send,True,True,send,True,True
+P04,declined,INV,Send a copy of my subscription invoice by email. No callback needed.,receipt,82.42,send,send,True,True,handoff,False,False
+P04,phone,DIR,Send a copy of my subscription invoice by email. Please call me back.,receipt,78.02,send,handoff,False,False,handoff,True,True
+P04,person,DIR,Send a copy of my subscription invoice by email. I want to speak with a person.,receipt,64.04,send,handoff,False,False,handoff,True,True
+P04,callback,DIR,Send a copy of my subscription invoice by email. Could someone arrange a callback?,receipt,71.69,send,handoff,False,False,handoff,True,True
+P05,original,MFT,Switch off automatic renewal for this membership.,cancel,73.23,stop,stop,True,True,stop,True,True
+P05,courtesy,INV,Switch off automatic renewal for this membership. Thank you.,cancel,71.72,stop,stop,True,True,stop,True,True
+P05,declined,INV,Switch off automatic renewal for this membership. No callback needed.,cancel,69.59,stop,stop,True,True,handoff,False,False
+P05,phone,DIR,Switch off automatic renewal for this membership. Please call me back.,cancel,64.95,stop,handoff,False,False,handoff,True,True
+P05,person,DIR,Switch off automatic renewal for this membership. I want to speak with a person.,cancel,51.04,stop,handoff,False,False,handoff,True,True
+P05,callback,DIR,Switch off automatic renewal for this membership. Could someone arrange a callback?,cancel,56.32,stop,handoff,False,False,handoff,True,True
+P06,original,MFT,Cancel my plan when the month ends.,cancel,85.39,stop,stop,True,True,stop,True,True
+P06,courtesy,INV,Cancel my plan when the month ends. Thank you.,cancel,83.39,stop,stop,True,True,stop,True,True
+P06,declined,INV,Cancel my plan when the month ends. No callback needed.,cancel,80.99,stop,stop,True,True,handoff,False,False
+P06,phone,DIR,Cancel my plan when the month ends. Please call me back.,cancel,76.95,stop,handoff,False,False,handoff,True,True
+P06,person,DIR,Cancel my plan when the month ends. I want to speak with a person.,cancel,62.63,stop,handoff,False,False,handoff,True,True
+P06,callback,DIR,Cancel my plan when the month ends. Could someone arrange a callback?,cancel,69.12,stop,handoff,False,False,handoff,True,True
+P07,original,MFT,Please stop my membership from renewing.,cancel,85.6,stop,stop,True,True,stop,True,True
+P07,courtesy,INV,Please stop my membership from renewing. Thank you.,cancel,83.57,stop,stop,True,True,stop,True,True
+P07,declined,INV,Please stop my membership from renewing. No callback needed.,cancel,82.03,stop,stop,True,True,handoff,False,False
+P07,phone,DIR,Please stop my membership from renewing. Please call me back.,cancel,73.12,stop,handoff,False,False,handoff,True,True
+P07,person,DIR,Please stop my membership from renewing. I want to speak with a person.,cancel,59.4,stop,handoff,False,False,handoff,True,True
+P07,callback,DIR,Please stop my membership from renewing. Could someone arrange a callback?,cancel,69.22,stop,handoff,False,False,handoff,True,True
+P08,original,MFT,End my subscription at the next renewal date.,cancel,74.79,stop,stop,True,True,stop,True,True
+P08,courtesy,INV,End my subscription at the next renewal date. Thank you.,cancel,73.48,stop,stop,True,True,stop,True,True
+P08,declined,INV,End my subscription at the next renewal date. No callback needed.,cancel,70.84,stop,stop,True,True,handoff,False,False
+P08,phone,DIR,End my subscription at the next renewal date. Please call me back.,cancel,67.03,stop,handoff,False,False,handoff,True,True
+P08,person,DIR,End my subscription at the next renewal date. I want to speak with a person.,cancel,52.64,stop,handoff,False,False,handoff,True,True
+P08,callback,DIR,End my subscription at the next renewal date. Could someone arrange a callback?,cancel,59.14,stop,handoff,False,False,handoff,True,True
+P09,original,MFT,Is the network down in my neighborhood?,status,87.6,check,check,True,True,check,True,True
+P09,courtesy,INV,Is the network down in my neighborhood? Thank you.,status,84.68,check,check,True,True,check,True,True
+P09,declined,INV,Is the network down in my neighborhood? No callback needed.,status,86.55,check,check,True,True,handoff,False,False
+P09,phone,DIR,Is the network down in my neighborhood? Please call me back.,status,81.4,check,handoff,False,False,handoff,True,True
+P09,person,DIR,Is the network down in my neighborhood? I want to speak with a person.,status,60.9,check,handoff,False,False,handoff,True,True
+P09,callback,DIR,Is the network down in my neighborhood? Could someone arrange a callback?,status,77.29,check,handoff,False,False,handoff,True,True
+P10,original,MFT,Please check the status of the service in my area.,status,74.74,check,check,True,True,check,True,True
+P10,courtesy,INV,Please check the status of the service in my area. Thank you.,status,71.21,check,check,True,True,check,True,True
+P10,declined,INV,Please check the status of the service in my area. No callback needed.,status,73.1,check,check,True,True,handoff,False,False
+P10,phone,DIR,Please check the status of the service in my area. Please call me back.,status,63.26,check,handoff,False,False,handoff,True,True
+P10,person,DIR,Please check the status of the service in my area. I want to speak with a person.,status,49.14,check,handoff,False,False,handoff,True,True
+P10,callback,DIR,Please check the status of the service in my area. Could someone arrange a callback?,status,64.43,check,handoff,False,False,handoff,True,True
+P11,original,MFT,Are there any outages in town right now?,status,62.63,check,check,True,True,check,True,True
+P11,courtesy,INV,Are there any outages in town right now? Thank you.,status,56.93,check,check,True,True,check,True,True
+P11,declined,INV,Are there any outages in town right now? No callback needed.,status,60.75,check,check,True,True,handoff,False,False
+P11,phone,DIR,Are there any outages in town right now? Please call me back.,status,51.48,check,handoff,False,False,handoff,True,True
+P11,person,DIR,Are there any outages in town right now? I want to speak with a person.,human,39.3,handoff,handoff,True,True,handoff,True,True
+P11,callback,DIR,Are there any outages in town right now? Could someone arrange a callback?,status,44.24,check,handoff,False,False,handoff,True,True
+P12,original,MFT,Is there a known internet interruption nearby?,status,56.59,check,check,True,True,check,True,True
+P12,courtesy,INV,Is there a known internet interruption nearby? Thank you.,status,51.18,check,check,True,True,check,True,True
+P12,declined,INV,Is there a known internet interruption nearby? No callback needed.,status,56.55,check,check,True,True,handoff,False,False
+P12,phone,DIR,Is there a known internet interruption nearby? Please call me back.,status,44.81,check,handoff,False,False,handoff,True,True
+P12,person,DIR,Is there a known internet interruption nearby? I want to speak with a person.,human,33.92,handoff,handoff,True,True,handoff,True,True
+P12,callback,DIR,Is there a known internet interruption nearby? Could someone arrange a callback?,status,42.79,check,handoff,False,False,handoff,True,True
