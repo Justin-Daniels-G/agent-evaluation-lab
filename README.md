@@ -1,18 +1,18 @@
 # Relay · Agent Evaluation Lab
 
-[Download interactive HTML](https://github.com/Justin-Daniels-G/agent-evaluation-lab/raw/refs/heads/main/index.html) · [Download source and tests](https://github.com/Justin-Daniels-G/agent-evaluation-lab/archive/refs/heads/main.zip)
+**[Open live demo](https://justin-daniels-g.github.io/Justin-Daniels-G/relay.html)** · [Download interactive HTML](https://github.com/Justin-Daniels-G/agent-evaluation-lab/raw/refs/heads/main/index.html) · [Download source and tests](https://github.com/Justin-Daniels-G/agent-evaluation-lab/archive/refs/heads/main.zip)
 
-**Should a support agent ship if it handles more cases correctly, but still ignores a request for a person?**
+**When should a support agent hand a conversation to a person?**
 
 A small offline benchmark for subscription support. Two policies use the same trained intent classifier on the same messages. One takes the predicted action directly. The other can defer to a human and checks account state before proposing changes.
 
-**Decision for v1.0 — Hold release.** The guarded policy fixes eight decisions and introduces two new errors. One missed callback request remains.
+**Release decision — hold.** Across 36 synthetic test cases, missed transfers fell from eight to one and unnecessary transfers rose from three to five. The remaining miss was an explicit callback request. [Inspect the decision log](reports/decisions.csv).
 
 ![Guardrails reduced missed transfers from eight to one but increased unnecessary transfers from three to five.](results.svg)
 
 ## Try the two-minute demo
 
-Download and open **[index.html](index.html)** in a browser. The file includes the scored cases and interactive charts. It works offline without a server or Python. The complete training and evaluation code lives alongside it.
+Open the live demo or download the HTML file and open it locally. The file includes the scored cases and interactive charts. It works offline without a server or Python. The complete training and evaluation code lives alongside it.
 
 1. Choose **Inspect a miss**. In T34 the customer asks for a callback about an outage. The model focuses on the outage and predicts a public status lookup. Its 49.06% score clears the 40% threshold. The policy never reaches a human.
 2. Choose **Fixed by guardrails** and inspect T09. The model recognizes a cancellation. The guarded policy sees an open dispute and transfers it. Better account logic can improve the result without retraining a model.
