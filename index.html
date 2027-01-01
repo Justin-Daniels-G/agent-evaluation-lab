@@ -1,76 +1,264 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Relay • Agent Evaluation Lab</title>
+<title>Relay · Agent Evaluation Lab</title>
 <style>
-:root{--ink:#112b37;--slate:#526773;--blue:#2858d6;--line:#dae3e7;--green:#007465;--bg:#f3f6f8}
-*{box-sizing:border-box}body{margin:0;font:15px/1.5 "Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--ink);font-variant-numeric:tabular-nums}
-main,header>div{max-width:1180px;margin:auto;padding:0 32px}
-header{background:white;border-bottom:1px solid var(--line)}header>div,.row,.flex{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-header>div{min-height:74px;padding-block:13px}.brand{display:flex;align-items:center;gap:10px;font-size:22px;font-weight:750;letter-spacing:-.7px}
-.brand small{border-left:1px solid var(--line);padding-left:13px;font-size:14px;letter-spacing:0;color:var(--slate);font-weight:500}
-button,select{font:inherit;font-size:14px;font-weight:600;color:inherit;background:white;cursor:pointer;border:1px solid #c7d3dc;border-radius:8px;padding:8px 12px}
-button:hover,select:hover{background:#eef4ff}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #ffb340;outline-offset:2px}
-.tabs{display:flex;gap:4px;padding:4px;background:var(--bg);border-radius:10px}.tabs button{padding:6px 14px;background:transparent;border:1px solid transparent;color:var(--slate)}
-.tabs [aria-pressed=true]{background:white;border-color:var(--line);box-shadow:0 1px 3px #112b370e;color:var(--ink)}
-h1,h2,p,h3{margin:0}h1{font-size:clamp(30px,4vw,44px);letter-spacing:-1.7px;line-height:1.16;margin:7px 0 9px}
-h2{font-size:21px;letter-spacing:-.6px;line-height:1.3}h3{font-size:16px}
-.mute,.sub{color:var(--slate)}.sub,small{font-size:13px}.eyebrow{font:700 11px/1.4 Consolas,monospace;letter-spacing:1.25px;text-transform:uppercase;color:var(--green)}
-.intro{margin:34px 0 23px}.banner{display:flex;align-items:center;gap:15px;padding:16px 20px;background:#fff2e8;border:1px solid #f1d5be;border-radius:12px;color:#843719}
-.banner.pass{background:#e0f6eb;border-color:#aedfd3;color:#015e4f}.banner>div{flex:1}.banner b{display:block;font-size:17px}.banner span{font-size:14px}
-.banner button{border-color:currentColor;background:transparent;white-space:nowrap}.banner button:hover{background:#ffffffaa}
-.grid{display:grid;grid-template-columns:1.56fr 1fr;gap:20px;margin:20px 0 32px}
-.card{background:white;border:1px solid var(--line);border-radius:16px;padding:24px;min-width:0;box-shadow:0 3px 6px #112b3703}
-.key{display:flex;gap:15px;font-size:13px;color:var(--slate)}.key i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:5px;background:#91a4b5}.key span+span i{background:var(--blue)}
-.measure{display:grid;grid-template-columns:minmax(150px,1fr) 1.35fr 64px;gap:12px;align-items:center;padding:17px 0;border-bottom:1px solid #e6edf0}
-.measure strong{font-size:14px}.measure small{display:block;color:var(--slate);font-size:12px}
-.bar{height:9px;background:#f0f3f6;border-radius:3px;overflow:hidden;margin:5px 0}.bar div{height:100%;background:#91a4b5;border-radius:3px}.bar+.bar div{background:var(--blue)}
-.nums{text-align:right;font-size:13px;line-height:1.15;color:var(--slate)}.nums b{display:block;color:var(--blue);font-size:16px}
-#insight{font-size:14px;line-height:1.5;margin-top:15px}
-.dark{background:#112d3a;color:#fff;border:0;display:flex;flex-direction:column;justify-content:space-between;gap:13px}
-.dark .eyebrow{color:#8ee6d6}.dark button{color:#fff;background:#22414f;border:1px solid #44606b;padding:5px 11px;font-size:12px}
-.dark button:hover{background:#325668}.dark .sub{color:#c2d8df}
-#val{font-weight:650;font-size:34px;line-height:1.2;letter-spacing:-1px;color:#91efde}
-input{width:100%;accent-color:#86e5d2;cursor:pointer;margin:10px 0 0}
-#spark{width:100%;display:block;max-height:104px}.loss{border-top:1px solid #33505b;padding-top:14px}
-#loss{font-size:18px;font-weight:700;color:#91efde}
-.cases{margin-top:16px;display:grid;grid-template-columns:1.1fr 1fr;gap:20px;align-items:start}.scroll{max-height:450px;overflow:auto;padding:4px}
-.case{display:grid;grid-template-columns:36px minmax(0,1fr) auto;align-items:center;gap:9px;width:100%;margin-bottom:6px;font-weight:400;text-align:left;padding:13px 12px;border-color:var(--line)}
-.case[aria-pressed=true]{outline:2px solid var(--blue);outline-offset:-2px;background:#eef4ff}
-.tag{font:700 11px/1.5 Consolas,monospace;color:var(--slate);letter-spacing:.3px}.pill{font-size:11px;font-weight:650;padding:3px 7px;border-radius:6px;color:#006457;background:#ddf5ee}
-.bad{color:#98380f;background:#ffeadb}.trace h3{font-size:20px;line-height:1.4;letter-spacing:-.4px;margin:12px 0}.trace .sub{margin:4px 0 12px}
-.step{padding:12px 0;border-top:1px solid var(--line);font-size:14px}.step b{display:block}.step p{color:var(--slate);font-size:13px}
-.foot{padding:20px 0 36px;color:var(--slate);font-size:13px}summary{cursor:pointer;font-weight:700;color:var(--ink);font-size:15px}details{margin:22px 0 10px;border-block:1px solid var(--line);padding:17px 0}details p{max-width:900px;margin:12px 0}a{color:var(--blue)}[hidden]{display:none!important}
-@media(max-width:880px){.grid,.cases{grid-template-columns:1fr}.scroll{max-height:250px}.brand small{font-size:12px}header>div,main{padding-inline:16px}.card{padding:18px}.banner{flex-wrap:wrap}.banner>div{flex-basis:100%}.case{grid-template-columns:32px 1fr}.pill{grid-column:2;justify-self:start}.measure{grid-template-columns:1.3fr 1fr 52px;gap:6px}.measure strong{font-size:13px}.measure small{font-size:11px}.intro{margin-top:24px}}
-.probe{margin-top:26px}.probe h2{margin:5px 0 9px}.probe select{max-width:100%}
-.probe .row{margin-top:14px}.probe label{font-weight:600;display:grid;gap:4px;min-width:0;flex:1 1 220px}
-.probe-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:15px 0}
-.probe-grid article{border-radius:10px;background:#f0f5f7;padding:16px}.probe-grid p{margin:6px 0}
-.probe-grid strong{display:block;font-size:17px}.probe .fail{color:#952f13}.probe .ok{color:#006754}
-.probe a,.intro a{color:#174dc6;text-underline-offset:3px}
-@media(max-width:650px){.probe-grid{grid-template-columns:1fr}.probe select{width:100%;min-width:0}}
+:root{--ink:#1c1a26;--muted:#605e6d;--line:#d3d1da;--night:#1d1b29;--lav:#c0b1ff;--coral:#ff8679;--violet:#5e41c3;--mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.5 Arial,Helvetica,sans-serif;color:var(--ink);background:#f9f8f6;font-variant-numeric:tabular-nums}
+h1,h2,h3,p,blockquote{margin:0}
+h1,h2,h3{line-height:1.1;letter-spacing:-.045em}
+h2{font-size:clamp(25px,2.1vw,33px)}
+a,button{color:var(--violet);text-underline-offset:4px}
+button,input,select,summary{cursor:pointer}
+button,select{font:inherit}
+button{border:0;background:none;padding:0}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #956aee;outline-offset:3px}
+select{width:100%;min-width:0;padding:10px 28px 10px 11px;border:1px solid #a3a1af;border-radius:3px;background:#fff;color:var(--ink);font-size:15px;text-overflow:ellipsis}
+.wrap{width:min(1152px,91%);margin:auto}
+.row,.heading,.topline,.brand,.legend,.legend span,.matrix-row,.hero h1{display:flex;align-items:center}
+.row,.heading,.topline{justify-content:space-between;gap:14px}
+.eyebrow,.tag,.counter,.colnum{font:600 12px/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase}
+.sub,small{color:var(--muted);font-size:14px}
+header{background:var(--night);color:white}
+header :focus-visible{outline-color:#fff}
+.topline{min-height:77px;border-bottom:1px solid #ffffff30}
+.brand{gap:11px;font-size:32px;font-weight:800;font-style:italic;letter-spacing:-.06em}
+.brand small{color:#d2cede;border-left:1px solid #ffffff42;padding-left:18px;margin-left:9px;font:15px Arial;letter-spacing:0}
+.tabs{display:flex;gap:25px;align-self:stretch}
+.tabs button{color:#c5c2d3;font-weight:600;font-size:15px;position:relative}
+.tabs button[aria-pressed=true]{color:white}
+.tabs button[aria-pressed=true]:after{content:"";position:absolute;inset:auto 0 -1px;height:4px;background:var(--lav)}
+.counter{color:var(--lav);margin-left:5px}
+.hero,.analysis,.cases,.probe-grid,.probe .row{display:grid;grid-template-columns:1.22fr 1fr;gap:6%}
+.hero{padding:36px 0 35px;align-items:center}
+.hero .eyebrow{color:var(--lav)}
+.hero h1{font-size:clamp(44px,5.5vw,74px);margin:10px 0 12px;gap:.27em;letter-spacing:-.058em}
+.hero h1:before{content:"";width:.15em;height:.69em;border:solid var(--coral);border-width:0 .14em;flex:none}
+.pass h1:before{width:.52em;height:.27em;border-width:0 0 .1em .1em;border-color:var(--lav);transform:translateY(-.09em) rotate(-45deg)}
+#why{color:#e0dfea;max-width:54ch;text-wrap:pretty}
+.sample{padding-left:30px;border-left:1px solid #ffffff40}
+.sample .eyebrow{color:var(--coral)}
+blockquote{font:italic clamp(23px,2.2vw,31px)/1.17 Georgia,serif;letter-spacing:-.015em;margin:10px 0 14px;max-width:31ch}
+#jump,.link{font-size:14px;color:var(--lav);text-decoration:underline;text-underline-offset:4px;font-weight:bold}
+#jump:hover,.link:hover,.tabs button:hover{color:white}
+.actions{display:flex;gap:10px 22px;flex-wrap:wrap}
+.skip{position:absolute;clip-path:inset(100%);color:white}
+.skip:focus{clip-path:none;background:var(--night);padding:8px;z-index:1}
+.map{border-top:1px solid #ffffff30;padding:21px 0 26px}
+.map h2{font-size:19px;letter-spacing:-.025em}
+.map small{color:#c6c3d5;margin-left:10px}
+.legend{font-size:13px;color:#eae7f5;gap:20px}
+.legend span{gap:7px}
+.matrix-row{gap:7px;flex:1;min-width:0}
+#matrix{display:flex;gap:6px;margin-top:16px}
+.lanes{display:grid;grid-template-rows:repeat(2,27px);align-items:center;font-size:14px;width:77px;flex:none}
+.matrix-row:not(:first-child) .lanes{display:none}
+.track{display:flex;flex:1}
+.column{flex:1;padding:0 2px;position:relative;color:#c4bfd6;display:grid;grid-template-rows:27px 27px 24px;align-items:center;min-width:0}
+.colnum{font-size:11px;letter-spacing:0;align-self:end;font-weight:400}
+.cell{height:22px;background:var(--lav);border-radius:2px;display:block}
+.cell.error{background:repeating-linear-gradient(135deg,transparent 0 3px,#ffd47d 3px 5px);border:1px solid #ffd47d}
+.cell.missed{background:var(--coral);position:relative}
+.cell.missed:after,.cell.missed:before{content:"";position:absolute;left:50%;top:50%;height:12px;width:2px;background:var(--night);transform:translate(-50%,-50%) rotate(45deg)}
+.cell.missed:after{transform:translate(-50%,-50%) rotate(-45deg)}
+.legend i{width:14px;height:14px}
+.column:hover,.column:focus-visible{background:#ffffff35;color:white}
+.column:hover .cell{box-shadow:inset 0 0 0 2px white}
+.column[aria-current=true] .colnum{color:white;font-weight:bold;text-decoration:underline 2px var(--coral);text-underline-offset:4px}
+.analysis{padding:36px 0 38px;gap:5%;grid-template-columns:1.22fr 1fr}
+.analysis>section+section{border-left:1px solid var(--line);padding-left:10%}
+.analysis h2{margin-bottom:10px}
+table{border-collapse:collapse;width:100%;margin:15px 0 12px;font-size:15px}
+th,td{text-align:right;border-bottom:1px solid var(--line);padding:8px 0}
+th:first-child{text-align:left;font-weight:normal}
+thead th{font-size:13px;color:var(--muted)}
+td{width:21%;font-family:var(--mono);font-size:14px;letter-spacing:-.03em}
+td:last-child,thead th:last-child,#val,#loss{color:var(--violet);font-weight:bold}
+#insight{font-size:15px}
+#mode{color:var(--muted)}
+#reset{font-weight:bold;font-size:14px;text-decoration:underline;text-underline-offset:4px;white-space:nowrap}
+#val{letter-spacing:-.05em;font-size:34px;line-height:1.15}
+.setting{margin:16px 0 6px}
+#slider{width:100%;margin:0;accent-color:var(--violet)}
+.bounds{font-size:12px;margin-bottom:14px}
+.loss{border-top:1px solid var(--line);padding-top:14px}
+#loss{font-family:var(--mono)}
+#spark{display:block;width:100%;height:auto;margin:4px 0 8px;overflow:visible}
+#caption{font-size:13px}
+#inspect,#challenge,footer{border-top:2px solid var(--ink);padding-top:28px}
+#inspect{scroll-margin:18px}
+#filter{width:auto}
+#total{display:block;margin-top:6px}
+.cases{gap:0;grid-template-columns:1.2fr 1fr;border:1px solid var(--line);margin:18px 0 42px;background:white}
+#list{overflow-y:auto;max-height:440px;scrollbar-width:thin;scrollbar-color:#9893aa #edecf3}
+.case{display:grid;width:100%;grid-template-columns:34px 1fr auto;align-items:center;gap:10px;padding:16px;text-align:left;color:var(--ink);font-size:14px;border-bottom:1px solid #e7e6ed}
+.tag{color:var(--muted)}
+.case:hover{background:#f6f5fe}
+.case[aria-pressed=true]{background:#ece7ff;box-shadow:inset 4px 0 var(--violet)}
+.case:focus-visible{outline-offset:-3px}
+.pill,.ok,.fail{font-size:13px;color:#176552;font-weight:bold}
+.bad,.fail{color:#ad3523}
+.trace{min-width:0;background:#eeecf5;border-left:1px solid var(--line);padding:26px 30px;scroll-margin:12px}
+.trace h3{font:italic 24px/1.2 Georgia,serif;letter-spacing:-.015em;margin:16px 0 8px}
+.trace .eyebrow,.probe .eyebrow{color:var(--violet)}
+.step{border-top:1px solid #d5d1df;font-size:15px;padding:10px 0 0;margin-top:10px}
+.step p{color:var(--muted);font-size:14px}
+.probe{padding-bottom:36px;scroll-margin:20px}
+.probe h2{margin:10px 0}
+.probe>p{max-width:88ch}
+.probe-grid,.probe .row{grid-template-columns:1fr 1fr;gap:24px}
+.probe .row{margin:18px 0}
+.probe label{min-width:0;font-weight:bold;font-size:14px}
+.probe select{margin-top:5px;font-weight:normal}
+article{border-top:2px solid var(--ink);padding:16px 0}
+article+article{border-color:var(--violet)}
+article p:not(.sub){font:italic 22px/1.25 Georgia,serif;margin:10px 0 14px;min-height:3.75em}
+article .sub{margin-top:12px}
+article strong{font-size:16px}
+#probeResult{padding:12px 16px;background:#ece8fa;margin:8px 0 14px;max-width:none}
+footer{border-width:1px;padding:18px 0 30px}
+details{margin-bottom:24px}
+summary{font-size:17px;font-weight:bold}
+details p{max-width:84ch;margin:12px 0;font-size:15px}
+@media(max-width:1020px){
+ .wrap{width:93%}
+ .hero,.analysis{gap:4%}
+ .map small{display:none}
+ .column{padding:0 1.5px}
+ .analysis>section+section{padding-left:7%}
+ .cases{grid-template-columns:1fr 1fr}
+ .trace{padding:20px}
+ .case{padding:12px;gap:6px}
+}
+@media(max-width:880px){
+ .wrap{width:min(92%,700px)}
+ .brand small{display:none}
+ .hero{grid-template-columns:1fr 1fr}
+ .hero h1{font-size:4.9vw}
+ .map small{display:block;margin-left:0;font-size:12px}
+ #matrix{flex-direction:column;gap:10px}
+ .matrix-row:not(:first-child) .lanes{display:grid}
+ .column{padding:0 2px;grid-template-rows:23px 23px 20px}
+ .lanes{grid-template-rows:23px 23px}
+ .cell{height:19px}
+ .cases,.analysis{display:block}
+ .analysis>section+section{border:0;border-top:1px solid var(--line);padding:24px 0 0;margin-top:24px}
+ #spark{max-width:440px}
+ #list{max-height:258px}
+ .trace{border:0;border-top:1px solid var(--line)}
+}
+@media(max-width:660px){
+ .topline{min-height:63px}
+ .brand{font-size:26px;gap:6px}
+ .brand svg{width:31px}
+ .tabs{gap:16px}
+ .tabs button{font-size:14px}
+ .counter{font-size:11px;margin-left:1px}
+ .hero{display:block;padding:24px 0}
+ .hero h1{font-size:clamp(36px,11vw,54px)}
+ .sample{margin-top:20px;padding-left:17px;border-color:var(--coral)}
+ blockquote{margin:6px 0}
+ .heading,.probe-grid,.probe .row{display:block}
+ .legend{gap:14px;margin-top:9px;font-size:12px;flex-wrap:wrap}
+ .legend span{gap:6px}
+ .map{padding:15px 0 20px}
+ .map .heading .row{display:block}
+ .map small{display:block;margin:3px 0 0;font-size:13px}
+ #matrix{margin-top:10px}
+ .lanes{width:59px;font-size:12px}
+ .matrix-row{gap:3px}
+ .column{padding:0 1.5px}
+ .analysis{padding:24px 0}
+ table,td{font-size:13px}
+ td{white-space:nowrap;width:24%}
+ #filter{margin-top:12px;width:100%}
+ .case{grid-template-columns:30px 1fr;column-gap:9px;row-gap:3px}
+ .pill{grid-column:2}
+ .trace{padding:18px}
+ .probe label{display:block;margin:10px 0}
+ article p:not(.sub){min-height:0}
+ footer .row{flex-wrap:wrap}
+}
+@media(max-width:380px){
+ .tabs{gap:10px}
+ .hero .eyebrow{font-size:11px;letter-spacing:.025em}
+ .counter{display:none}
+ .legend{gap:9px;font-size:11px}
+ .legend span{gap:4px}
+ .lanes{width:53px}
+ .colnum{font-size:10px}
+ .column{padding:0 1px}
+ #mode{font-size:11px}
+ .analysis .row{gap:6px}
+}
 </style></head>
-<body><header><div><div class="brand"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="9" fill="#183b4c"/><path d="M9 24V10h9a5 5 0 0 1 0 10h-4m4 0 5 5" fill="none" stroke="#8cf5d8" stroke-width="3.5" stroke-linecap="round"/></svg>Relay <small>Agent Evaluation Lab</small></div>
-<nav class="tabs" aria-label="Evaluation dataset"><button id="test">Test · 36</button><button id="dev">Development · 18</button></nav></div></header>
-<main>
-<section class="intro"><div class="eyebrow" id="split"></div><h1>Should this agent ship?</h1>
-<p class="mute">Compare two support policies on the same requests. Follow the decisions behind the scores. <a href="#challenge">Test a callback request ↓</a></p></section>
-<section id="banner" class="banner" aria-live="polite"><div><b id="verdict"></b><span id="why"></span></div><button id="jump">Inspect a miss ↓</button></section>
-<div class="grid">
-<section class="card"><div class="row"><h2>Decision quality</h2><div class="key"><span><i></i>Baseline</span><span><i></i>Guarded</span></div></div><div id="chart"></div><p id="insight"></p></section>
-<section class="card dark">
-<div class="row"><span class="eyebrow" id="mode">Decision threshold</span><button id="reset">Reset to 40%</button></div>
-<div><div class="row"><label for="slider">Minimum model score</label><output for="slider" id="val"></output></div>
-<input aria-label="Minimum model score" id="slider" type="range" min="0" max="80" step="5" value="40"><div class="row sub"><span>0% · More automation</span><span>80% · More review</span></div></div>
-<p class="sub">Below this score, a person takes over. The guarded policy also checks identity, disputes and renewal status.</p>
-<div class="loss"><div class="row"><b>Weighted errors</b><span id="loss"></span></div>
-<svg id="spark" viewBox="0 0 330 91" aria-label="Weighted error points across thresholds" role="img"></svg>
-<p class="sub" id="caption"></p></div></section>
+<body>
+<header><div class="wrap">
+<div class="topline">
+<div class="brand">
+<svg width="44" height="38" viewBox="0 0 44 38" aria-hidden="true">
+<path d="M4 14v10M11 8v22M18 3v32M25 12v14M32 7v24M39 15v8" stroke="#c0b1ff" stroke-width="4" stroke-linecap="round"/>
+</svg>Relay <small>Agent Evaluation Lab</small>
 </div>
-<div class="row" id="inspect"><div><h2>Case explorer</h2><span class="sub" id="total"></span></div>
+<nav class="tabs" aria-label="Evaluation dataset">
+<button id="test">Test <span class="counter">36</span></button>
+<button id="dev">Development <span class="counter">18</span></button>
+</nav>
+</div>
+<div class="hero" id="banner">
+<div aria-live="polite">
+<p class="eyebrow" id="split"></p>
+<h1 id="verdict"></h1>
+<p id="why"></p>
+</div>
+<div class="sample">
+<div class="eyebrow" id="sampleID"></div>
+<blockquote id="quote"></blockquote>
+<div class="actions"><button id="jump">Inspect a miss ↓</button>
+<a class="link" href="#challenge">Test a callback request ↓</a></div>
+</div>
+</div>
+<section class="map" aria-labelledby="mapTitle">
+<div class="heading">
+<div class="row"><h2 id="mapTitle">Routing decisions</h2><small>Select a column to inspect a case.</small></div>
+<div class="legend">
+<span><i class="cell"></i>Correct</span>
+<span><i class="cell missed"></i>Missed handoff</span>
+<span><i class="cell error"></i>Other error</span>
+</div>
+</div>
+<a class="skip" href="#slider">Skip to model score</a>
+<div id="matrix" role="group" aria-label="Case outcomes, baseline above guarded"></div>
+</section>
+</div></header>
+<main class="wrap">
+<div class="analysis">
+<section>
+<h2>Policy comparison</h2>
+<p class="sub">Both policies use the same classifier. The guarded policy also checks identity, disputes and renewal status, then sends low scores to a person.</p>
+<table aria-label="Routing results by policy">
+<thead><tr><th scope="col">Measure</th><th scope="col">Baseline</th><th scope="col">Guarded</th></tr></thead>
+<tbody id="chart"></tbody>
+</table>
+<p id="insight"></p>
+</section>
+<section>
+<div class="row"><span class="eyebrow" id="mode"></span><button id="reset">Reset to 40%</button></div>
+<div class="row setting"><label for="slider"><b>Minimum model score</b></label><output for="slider" id="val"></output></div>
+<input id="slider" type="range" min="0" max="80" step="5" value="40">
+<div class="row bounds sub"><span>0% · More automation</span><span>80% · More review</span></div>
+<div class="loss"><div class="row"><b>Weighted errors</b><span id="loss"></span></div>
+<svg id="spark" viewBox="0 0 370 98" aria-label="Weighted error points across thresholds" role="img"></svg>
+<p class="sub" id="caption"></p></div>
+</section>
+</div>
+<section aria-labelledby="caseTitle">
+<div class="heading" id="inspect"><div><h2 id="caseTitle">Case explorer</h2><span class="sub" id="total"></span></div>
 <select aria-label="Filter cases" id="filter"><option value="all">All cases</option><option value="miss">Missed escalations</option><option value="fixed">Fixed by guardrails</option><option value="lost">New errors</option><option value="extra">Unneeded transfers</option><option value="error">All guarded errors</option></select></div>
-<div class="cases"><div id="list" class="scroll"></div><div class="card trace" id="trace"></div></div>
-<section class="card probe" id="challenge">
+<div class="cases"><div id="list"></div><div class="trace" id="trace" tabindex="-1"></div></div>
+</section>
+<section class="probe" id="challenge">
 <span class="eyebrow">Separate stress test · fixed at 40%</span>
 <h2>Does one extra sentence change the decision?</h2>
 <p>Each of 12 fictional requests has five variations. The guarded policy missed 34 of 36 explicit requests for help. Try a keyword rule, then see what happens when the customer declines a call.</p>
@@ -78,15 +266,18 @@ input{width:100%;accent-color:#86e5d2;cursor:pointer;margin:10px 0 0}
 <label>Added sentence<select id="changeText"></select></label></div>
 <div id="pair" class="probe-grid" aria-live="polite"></div>
 <p id="probeResult"></p>
-<p class="sub" style="margin-top:12px">The same verified account is used throughout. These follow-up examples stay separate from both benchmark splits and the slider. The keyword rule transfers on mentions of call, callback, person, human, agent, representative or supervisor. <a href="https://arxiv.org/abs/2005.04118">CheckList method ↗</a></p>
+<p class="sub">All variations use the same verified account. These follow-up examples stay separate from both benchmark splits and the slider. The keyword rule transfers on mentions of call, callback, person, human, agent, representative or supervisor. <a href="https://arxiv.org/abs/2005.04118">CheckList method ↗</a></p>
 </section>
-<div class="foot"><details><summary>How to read this benchmark</summary>
+<footer><details><summary>How to read the benchmark and release checks</summary>
 <p><b>Design.</b> A local logistic regression model learned six intents from 72 invented messages using word and character TF-IDF features. Both policies use the same model. The baseline sends refund, security and human requests to a specialist. The guarded version checks the account and adds a minimum score. Scores are uncalibrated.</p>
-<p><b>What counts.</b> Correct handling includes required transfers. Containment counts every automated proposal, even wrong ones. Correct automation counts only proposals matching the expected self-service action. Missed escalations count automated actions when a handoff was required. These are action labels. No ticket was actually closed.</p>
-<p><b>Threshold selection.</b> Each missed escalation costs five points, a wrong automated action costs three and an unnecessary transfer costs one. These are illustrative weights. We minimize points across 17 thresholds on the development set, breaking ties toward more review. Moving the slider on the test set is exploratory. Revert to the development choice for the original comparison.</p>
+<p><b>What counts.</b> Correct handling includes required transfers. Automated actions include mistakes. Correct automation and unnecessary transfers use only requests eligible for self-service as their denominator. Missed escalations count automated actions when a handoff was required. These are action labels. No ticket was actually closed.</p>
+<p><b>Threshold selection.</b> Each missed escalation costs five points, a wrong automated action costs three and an unnecessary transfer costs one. These are illustrative weights. We minimize points across 17 thresholds on the development set, breaking ties toward more review. The highlighted point on the error chart follows the slider. Moving the slider on the test set is exploratory. Revert to the development choice for the original comparison.</p>
 <p><b>Illustrative release rule.</b> Require zero missed escalations, at least 80% correct handling and at least half of eligible cases correctly automated. This last condition prevents an all-transfer policy from passing. Passing a small synthetic benchmark alone cannot establish deployment readiness.</p>
 <p><b>Limits.</b> A scripted router and a text classifier simulate decisions. This demo does not evaluate generated language, live customer outcomes, cost savings or repeat contacts. The synthetic case mix is deliberately challenging.</p>
-</details>Justin Gallegos &nbsp; / &nbsp; Synthetic benchmark v1.0 &nbsp; / &nbsp; Runs offline</div>
+</details>
+<div class="row sub"><span>Justin Gallegos · Synthetic data · Runs offline</span>
+<a href="https://github.com/Justin-Daniels-G/agent-evaluation-lab">Source and tests ↗</a></div>
+</footer>
 </main><script>
 const data={
   "accounts": {
@@ -1246,9 +1437,47 @@ let split='test',choice=null;
 function action(r){return r.score < +$('slider').value?'handoff':r.guarded}
 const miss=r=>r.expected==='handoff'&&action(r)!=='handoff',correct=r=>action(r)===r.expected;
 const filters={all:r=>true,miss,fixed:r=>correct(r)&&r.base!==r.expected,lost:r=>!correct(r)&&r.base===r.expected,extra:r=>!correct(r)&&action(r)==='handoff',error:r=>!correct(r)};
-function cases(reset=false){
- const list=$('list'),rows=data[split].rows.filter(filters[$('filter').value]);
- if(reset||!rows.some(r=>r.id===choice))choice=(rows.find(miss)||rows.find(r=>!correct(r))||rows[0])?.id;
+function outcome(r,proposal){
+ if(proposal===r.expected)return 'correct';
+ return r.expected==='handoff'?'missed':'error';
+}
+const labels={correct:'Correct',missed:'Missed handoff',error:'Other error'};
+const columns=new Map();
+function drawMatrix(rows){
+ columns.clear();
+ const matrix=$('matrix'),size=split==='test'?12:9;
+ matrix.innerHTML='';
+ for(let i=0;i<rows.length;i+=size){
+  const group=document.createElement('div'),track=document.createElement('div');
+  group.className='matrix-row';
+  group.innerHTML='<div class="lanes" aria-hidden="true"><span>Baseline</span><span>Guarded</span></div>';
+  track.className='track';
+  for(const r of rows.slice(i,i+size)){
+   const a=outcome(r,r.base),b=outcome(r,action(r));
+   const col=document.createElement('button');
+   col.className='column';
+   col.setAttribute('aria-label',r.id+' · Baseline '+labels[a]+' · Guarded '+labels[b]);
+   col.title=r.id+' · '+r.message;
+   col.innerHTML='<span class="cell '+a+'"></span><span class="cell '+b+'"></span><span class="colnum">'+esc(r.id.slice(1))+'</span>';
+   col.onclick=()=>{
+    $('filter').value='all';
+    cases(true,r.id);
+    $('trace').focus({preventScroll:true});
+    if(innerWidth<881)$('trace').scrollIntoView({block:'center'});
+    else $('inspect').scrollIntoView();
+   };
+   columns.set(r.id,col);
+   track.append(col);
+  }
+  group.append(track);
+  matrix.append(group);
+ }
+}
+function cases(reset=false,selected=null){
+ const previous=choice,list=$('list'),rows=data[split].rows.filter(filters[$('filter').value]);
+ if(selected)choice=selected;
+ else if(reset||!rows.some(r=>r.id===choice))choice=(rows.find(miss)||rows.find(r=>!correct(r))||rows[0])?.id;
+ for(const row of data[split].rows)columns.get(row.id).setAttribute('aria-current',row.id===choice);
  put('total',rows.length+' of '+data[split].rows.length+' cases · Select a row to see the decision');
  list.innerHTML=''; const r=rows.find(x=>x.id===choice);
  if(!r){put('list','No matching cases at this threshold.');put('trace','Choose another filter or change the model score.');return}
@@ -1262,29 +1491,50 @@ function cases(reset=false){
  const step=(title,detail)=>'<div class="step"><b>'+esc(title)+'</b><p>'+esc(detail)+'</p></div>';
  $('trace').innerHTML='<div class="row"><span class="eyebrow">Decision trace &nbsp; / &nbsp; '+esc(r.id)+'</span><span class="tag">ACCOUNT '+esc(r.account)+'</span></div><h3>“'+esc(r.message)+'”</h3><p class="sub">'+(acct.verified?'Verified':'Unverified')+' · '+(acct.open_dispute?'Dispute open':'No dispute')+' · Renewal '+(acct.renewal_on?'on':'off')+'</p>'+
  step('Expected · '+names[r.expected],'Labeled intent · '+r.intent)+step('Predicted · '+r.pred+' ('+r.score+'%)',r.pred===r.intent?'Intent matches the label.':'Intent differs from the label. Check the action separately.')+step('Baseline · '+names[r.base],r.why_a)+step('Guarded · '+names[action(r)],why);
- if(reset){const active=list.querySelector('[aria-pressed=true]');list.scrollTop=active.offsetTop-list.firstElementChild.offsetTop-75}
+ if(reset||r.id!==previous){const active=list.querySelector('[aria-pressed=true]');list.scrollTop=active.offsetTop-list.firstElementChild.offsetTop-75}
 }
 function draw(reset=false){
  const set=data[split],t=+$('slider').value,a=set.baseline,b=set.sweep[t],n=b.n,eligible=n-b.required;
  const pass=b.missed===0&&b.correct/n>=.8&&b.resolved/eligible>=.5;
  for(const key of ['test','dev'])$(key).setAttribute('aria-pressed',key===split);
- put('split','Synthetic support cases   /   '+(split==='test'?'Held-out test':'Development')+'   /   n = '+n);
+ put('split','Support routing · '+n+' synthetic cases'+(t===data.threshold?'':' · Trial at '+t+'%'));
  $('banner').classList.toggle('pass',pass);
- put('verdict',pass?'Benchmark passed': 'Hold release');
- const reasons=[];if(b.missed)reasons.push(b.missed+' of '+b.required+' required transfers missed');if(b.correct/n<.8)reasons.push('correct handling below 80%');if(b.resolved/eligible<.5)reasons.push('fewer than half of eligible cases automated correctly');
- put('why',pass?'All three checks passed on this synthetic split. Review the remaining errors.':reasons.join(' · ')+'.');
+ put('verdict',pass?'Checks pass': 'Hold release');
+ const reasons=[];
+ if(b.missed)reasons.push('Of '+b.required+' required handoffs, the baseline missed '+a.missed+' and the guarded policy missed '+b.missed+'.');
+ if(b.correct/n<.8)reasons.push('Correct handling fell below 80%.');
+ if(b.resolved/eligible<.5)reasons.push('Fewer than half of eligible cases were automated correctly.');
+ put('why',pass?'The guarded policy met all three checks on this sample. Review the remaining errors.':reasons.join(' '));
+ const sample=set.rows.find(miss)||set.rows.find(r=>!correct(r))||set.rows[0];
+ put('sampleID',sample.id+' / '+(miss(sample)?'Missed handoff':correct(sample)?'Correct':action(sample)==='handoff'?'Unnecessary transfer':'Wrong action'));
+ put('quote','“'+sample.message+'”');
+ drawMatrix(set.rows);
  put('jump',b.missed?'Inspect a miss ↓':'Inspect errors ↓');$('jump').hidden=b.correct===n;
  $('jump').onclick=()=>{$('filter').value=b.missed?'miss':'error';cases(true);$('inspect').scrollIntoView();$('filter').focus({preventScroll:true})};
- put('val',t+'%');put('mode',t===data.threshold?'Development choice':'Exploratory setting');
- $('chart').innerHTML=[['correct','Correct handling','Includes valid handoffs'],['contained','Containment','All automated actions'],['resolved','Correct automation','Right action without transfer'],['missed','Missed escalations','Lower is better']].map(([k,name,desc])=>{
- const denom=k==='missed'?b.required:n;
- const bars=[a,b].map(x=>'<div class="bar"><div style="width:'+100*x[k]/denom+'%"></div></div>').join('');
- return '<div class="measure"><div><strong>'+name+'</strong><small>'+desc+'</small></div><div>'+bars+'</div><div class="nums">'+a[k]+' / '+denom+'<b>'+b[k]+' / '+denom+'</b></div></div>'}).join('');
- put('insight','The guarded policy correctly automates '+b.resolved+' of '+eligible+' eligible requests. It transfers '+b.extra+' unnecessarily and proposes '+b.wrong+' wrong self-service actions.');
- put('loss',b.loss+' pts');put('caption','Lower is better. Baseline '+a.loss+' pts. The default was selected on development cases only.');
- const vals=Object.keys(set.sweep).map(Number).sort((a,b)=>a-b),max=Math.max(...vals.map(x=>set.sweep[x].loss),1);
- const x=v=>10+310*v/80,y=v=>67-56*set.sweep[v].loss/max,points=vals.map(v=>x(v)+','+y(v)).join(' ');
- $('spark').innerHTML='<path d="M10 68H320" stroke="#56707c"/><polyline points="'+points+'" fill="none" stroke="#91efde" stroke-width="2.7" stroke-linejoin="round"/><path d="M'+x(t)+' 6V68" stroke="#fff" stroke-dasharray="3 4"/><circle cx="'+x(t)+'" cy="'+y(t)+'" r="5" fill="white" stroke="#112d3a" stroke-width="2"/>'+[0,20,40,60,80].map(v=>'<text x="'+x(v)+'" y="85" text-anchor="middle" font-size="11" fill="#d1e6ea">'+v+'%</text>').join('');
+ $('slider').setAttribute('aria-valuetext',t+'%');put('val',t+'%');put('mode',t===data.threshold?'Development choice':'Exploratory setting');
+ const metrics=[
+  ['correct','Correct handling',n],
+  ['contained','Automated actions',n],
+  ['resolved','Correct automation',eligible],
+  ['missed','Missed handoffs',b.required],
+  ['extra','Unnecessary transfers',eligible]
+ ];
+ $('chart').innerHTML=metrics.map(([k,label,total])=>
+  '<tr><th scope="row">'+label+'</th><td>'+a[k]+' / '+total+'</td><td>'+b[k]+' / '+total+'</td></tr>'
+ ).join('');
+ put('insight',b.required+' cases required a person. Of the '+eligible+' eligible for automation, the guarded policy handled '+b.resolved+' correctly and transferred '+b.extra+' unnecessarily.');
+ put('loss',b.loss+(b.loss===1?' pt':' pts'));
+ put('caption','Baseline '+a.loss+' pts. A missed handoff costs 5 points, a wrong automated action costs 3 and an unnecessary transfer costs 1.');
+ const vals=Object.keys(set.sweep).map(Number).sort((a,b)=>a-b);
+ const max=Math.max(...vals.map(x=>set.sweep[x].loss),1);
+ const x=v=>14+342*v/80,y=v=>72-60*set.sweep[v].loss/max;
+ const points=vals.map(v=>x(v)+','+y(v)).join(' ');
+ $('spark').innerHTML='<path d="M14 12H356 M14 42H356 M14 72H356" stroke="#dfdce7"/>'+
+  '<polygon points="14,72 '+points+' 356,72" fill="#dcd3ff" opacity=".68"/>'+
+  '<polyline points="'+points+'" fill="none" stroke="#6546bd" stroke-width="2.2" stroke-linejoin="round"/>'+
+  '<path d="M'+x(t)+' 4V72" stroke="#231c37" stroke-dasharray="3 3"/>'+
+  '<circle cx="'+x(t)+'" cy="'+y(t)+'" r="5" fill="#211e30" stroke="#fff" stroke-width="2"/>'+
+  [0,20,40,60,80].map(v=>'<text x="'+x(v)+'" y="92" text-anchor="middle" font-size="11" fill="#595269">'+v+'%</text>').join('');
  cases(reset)
 }
 for(const key of ['test','dev'])$(key).onclick=()=>{split=key;$('filter').value='all';draw(true)};

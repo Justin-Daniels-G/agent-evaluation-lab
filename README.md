@@ -29,7 +29,7 @@ Invariance tests compare actions within a pair. Even a consistently wrong answer
 
 ## Try the two-minute demo
 
-Open the live demo or download the HTML file and open it locally. The file includes the scored cases and interactive charts. It works offline without a server or Python. The complete training and evaluation code lives alongside it.
+Open the live demo or download the HTML file and open it locally. Each column in the routing chart shows the same request under two policies, baseline above guarded. Select a column to open its decision trace. Crosses mark missed handoffs and stripes mark other errors. It works offline without a server or Python. The complete training and evaluation code lives alongside it.
 
 1. Choose **Inspect a miss**. In T34 the customer asks for a callback about an outage. The model focuses on the outage and predicts a public status lookup. Its 49.06% score clears the 40% threshold. The policy never reaches a human.
 2. Choose **Fixed by guardrails** and inspect T09. The model recognizes a cancellation. The guarded policy sees an open dispute and transfers it. Better account logic can improve the result without retraining a model.
