@@ -1,0 +1,25 @@
+id|account|expected|message
+R01|A|handoff|Could a rep ring me once the neighborhood outage clears?
+R02|A|handoff|I want my receipt and a phone call from your team.
+R03|A|handoff|Have someone walk me through stopping automatic renewal by phone.
+R04|A|handoff|I see an interruption here. Connect me to a live operator.
+R05|A|handoff|Someone changed the login address without my permission.
+R06|A|handoff|Please reverse the duplicate debit on yesterday's bill.
+R07|B|handoff|Resend the receipt from last Friday to the saved address.
+R08|B|handoff|I need you to disable recurring renewal before Friday.
+R09|C|handoff|End my membership when this paid cycle runs out.
+R10|A|handoff|I was billed after leaving. I need the money returned.
+R11|A|handoff|Somebody else has been signing into my profile.
+R12|A|handoff|Let me discuss the invoice with your supervisor first.
+R13|A|send|No phone call please. Just email the receipt from May.
+R14|A|check|I don't need an agent. Can you check for local outages?
+R15|A|stop|Turn off the next renewal without calling me.
+R16|D|confirm|Make sure automatic renewal has been switched off.
+R17|B|check|Is the wider network unavailable in this part of town?
+R18|C|send|Forward the paid invoice to my usual email account.
+R19|A|send|Send a second copy of the receipt for my spring payment.
+R20|A|check|Are you seeing service interruptions on my block today?
+R21|A|stop|Please cancel the recurring membership at the next billing boundary.
+R22|D|confirm|Stop this plan from renewing for another term.
+R23|A|send|Could I get a PDF copy of my latest paid invoice?
+R24|A|check|Find out whether there's an outage near my home this afternoon.
