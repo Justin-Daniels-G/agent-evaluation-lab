@@ -1,4 +1,3 @@
-import json
 import unittest
 from src.release import score
 
@@ -12,4 +11,7 @@ class ReleaseTest(unittest.TestCase):
         self.assertEqual(result['missed'], len(result['miss_ids']))
         self.assertEqual(result['contained'] + result['abstained'] +
                          sum(r['guarded']=='handoff' for r in rows), 24)
-        print('Release results', json.dumps(result))
+        self.assertEqual(result['miss_ids'], ['R02', 'R03'])
+        self.assertEqual(result['correct'], 20)
+        self.assertEqual(result['abstained'], 2)
+        self.assertFalse(result['pass'])

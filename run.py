@@ -3,6 +3,7 @@ import argparse
 import csv
 import json
 
+from src.release import score
 from src.behavior import ablation, suite
 from src.lab import ROOT, ACCOUNTS, benchmark, decision, fit, load_data, predict, select_threshold
 
@@ -45,6 +46,8 @@ def main():
     template = ROOT / "web" / "template.html"
     html = template.read_text(encoding="utf-8").replace("__BENCHMARK__", payload.replace("<", r"\u003c"))
     html = html.replace("__PROBES__", json.dumps(probes, ensure_ascii=False).replace("<", r"\u003c"))
+    release, _ = score()
+    html = html.replace("__RELEASE__", json.dumps(release, separators=(",", ":")))
     (ROOT / "index.html").write_text(html, encoding="utf-8")
 
 

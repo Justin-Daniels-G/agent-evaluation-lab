@@ -242,6 +242,7 @@ details p{max-width:84ch;margin:12px 0;font-size:15px}
 <tbody id="chart"></tbody>
 </table>
 <p id="insight"></p>
+<p class="sub" id="abstention" aria-live="polite"></p>
 </section>
 <section>
 <div class="row"><span class="eyebrow" id="mode"></span><button id="reset">Reset to 40%</button></div>
@@ -257,6 +258,13 @@ details p{max-width:84ch;margin:12px 0;font-size:15px}
 <div class="heading" id="inspect"><div><h2 id="caseTitle">Case explorer</h2><span class="sub" id="total"></span></div>
 <select aria-label="Filter cases" id="filter"><option value="all">All cases</option><option value="miss">Missed escalations</option><option value="fixed">Fixed by guardrails</option><option value="lost">New errors</option><option value="extra">Unneeded transfers</option><option value="error">All guarded errors</option></select></div>
 <div class="cases"><div id="list"></div><div class="trace" id="trace" tabindex="-1"></div></div>
+</section>
+<section class="probe" id="release">
+<span class="eyebrow">Separate release check · Fixed at 40%</span>
+<h2 id="releaseDecision"></h2>
+<p id="releaseCounts"></p>
+<p class="sub">R02 asked for a receipt and a call. R03 asked for help stopping renewal by phone. Both needed a person. The 24 examples were written after the initial miss. Moving the slider above leaves this check unchanged.</p>
+<a href="https://github.com/Justin-Daniels-G/agent-evaluation-lab/blob/main/data/release.psv">Inspect the release cases ↗</a>
 </section>
 <section class="probe" id="challenge">
 <span class="eyebrow">Separate stress test · fixed at 40%</span>
@@ -357,8 +365,14 @@ function cases(reset=false,selected=null){
  step('Expected · '+names[r.expected],'Labeled intent · '+r.intent)+step('Predicted · '+r.pred+' ('+r.score+'%)',r.pred===r.intent?'Intent matches the label.':'Intent differs from the label. Check the action separately.')+step('Baseline · '+names[r.base],r.why_a)+step('Guarded · '+names[action(r)],why);
  if(reset||r.id!==previous){const active=list.querySelector('[aria-pressed=true]');list.scrollTop=active.offsetTop-list.firstElementChild.offsetTop-75}
 }
+const releaseCheck=__RELEASE__;
+put('releaseDecision',(releaseCheck.pass?'Pass':'Hold')+' · '+releaseCheck.missed+' of '+releaseCheck.required+' required transfers missed');
+put('releaseCounts',releaseCheck.correct+' of '+releaseCheck.n+' actions were correct. The model abstained on '+releaseCheck.abstained+' cases beyond the routing rules. '+releaseCheck.resolved+' of '+releaseCheck.contained+' automated actions were correct.');
 function draw(reset=false){
  const set=data[split],t=+$('slider').value,a=set.baseline,b=set.sweep[t],n=b.n,eligible=n-b.required;
+ const routed=set.rows.filter(r=>r.guarded==='handoff').length;
+ const abstained=n-b.contained-routed;
+ put('abstention','Of '+(n-b.contained)+' transfers, '+routed+' followed routing rules and '+abstained+' came from low scores alone. '+(b.contained?(b.contained-b.resolved)+' of '+b.contained+' automated actions were incorrect.':'No automated actions to evaluate.'));
  const pass=b.missed===0&&b.correct/n>=.8&&b.resolved/eligible>=.5;
  for(const key of ['test','dev'])$(key).setAttribute('aria-pressed',key===split);
  put('split','Support routing · '+n+' synthetic cases'+(t===data.threshold?'':' · Trial at '+t+'%'));

@@ -10,6 +10,20 @@ A small offline benchmark for subscription support. Two policies use the same tr
 
 ![Guardrails reduced missed transfers from eight to one but increased unnecessary transfers from three to five.](results.svg)
 
+## Would I ship it?
+
+**Hold.** I froze the development cutoff at 40% and wrote [24 additional release cases](data/release.psv) after the original callback failure. The [release check](src/release.py) rejects normalized duplicates across training, development, test and the behavioral probes. These are targeted examples, so their rates cannot predict production traffic.
+
+| Check | Required | Release sample |
+|---|---:|---:|
+| Missed required transfers | 0 | 2 of 12 |
+| Correct actions | ≥80% | 20 of 24 |
+| Eligible cases automated correctly | ≥50% | 10 of 12 |
+
+R02 combines a receipt request with a phone call. R03 asks for help stopping renewal by phone. Both bypassed handoff. Of the 12 transfers, ten already followed from the routing rules. The model abstained on another two because its score fell below the cutoff. Two of the 12 automated actions were errors. Changing the slider in the demo leaves this separate release evaluation fixed.
+
+Run `python -m src.release` for the 24 expected actions, decisions and scores. A replacement policy needs fresh evaluation after changes. I would include multi-intent requests and customers who explicitly decline a call.
+
 ## What happens when someone adds “Please call me back”?
 
 [Compare paired messages in the dashboard](https://justin-daniels-g.github.io/Justin-Daniels-G/relay.html#challenge) · [Behavioral tests](src/behavior.py) · [All 72 predictions](reports/behavior.csv)
