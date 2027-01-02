@@ -202,6 +202,8 @@ details p{max-width:84ch;margin:12px 0;font-size:15px}
 }
 .portfolio-home{display:inline-block;color:inherit;font:14px/1.4 Arial,sans-serif;text-underline-offset:3px;padding:7px 0}.portfolio-home:focus-visible{outline:2px solid currentColor;outline-offset:2px}
 .topline{min-height:62px}
+.hero h1{font-size:clamp(32px,3.7vw,52px);text-wrap:balance;letter-spacing:-.04em}
+@media(max-width:660px){.hero h1{font-size:clamp(27px,7.7vw,37px)}}
 </style></head>
 <body>
 <header><div class="wrap">
@@ -388,7 +390,7 @@ function draw(reset=false){
  for(const key of ['test','dev'])$(key).setAttribute('aria-pressed',key===split);
  put('split','Support routing · '+n+' synthetic cases'+(t===data.threshold?'':' · Trial at '+t+'%'));
  $('banner').classList.toggle('pass',pass);
- put('verdict',pass?'Checks pass': 'Hold release');
+ put('verdict',pass?'Checks pass': 'Would I ship this support bot? Not yet.');
  const reasons=[];
  if(b.missed)reasons.push('Of '+b.required+' required handoffs, the baseline missed '+a.missed+' and the guarded policy missed '+b.missed+'.');
  if(b.correct/n<.8)reasons.push('Correct handling fell below 80%.');
